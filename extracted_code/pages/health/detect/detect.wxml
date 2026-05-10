@@ -1,0 +1,91 @@
+<!-- 智能检测页面 -->
+<view class="page">
+  <!-- 检测状态 -->
+  <view class="detect-status {{fallDetection.detecting ? 'detect-status--active' : ''}}">
+    <view class="detect-status__ring">
+      <view class="detect-status__icon">{{fallDetection.detecting ? '🛡️' : '⚠️'}}</view>
+    </view>
+    <text class="detect-status__title">{{fallDetection.detecting ? '监测中' : '疑似跌倒!'}}</text>
+    <text class="detect-status__desc">{{fallDetection.detecting ? '传感器已激活，保持手机随身携带' : '请确认是否需要求助'}}</text>
+  </view>
+
+  <!-- 疑似跌倒警告 -->
+  <view class="detect-alert" wx:if="{{fallDetection.alert}}">
+    <view class="detect-alert__header">
+      <text class="detect-alert__title">⚠️ 检测到疑似跌倒</text>
+      <text class="detect-alert__countdown">{{fallDetection.countdown}}秒后自动SOS</text>
+    </view>
+    <view class="detect-alert__actions">
+      <button class="detect-alert__btn detect-alert__btn--cancel" bindtap="cancelAlert">我没事</button>
+      <button class="detect-alert__btn detect-alert__btn--confirm" bindtap="confirmAlert">立即求助</button>
+    </view>
+  </view>
+
+  <!-- 实时传感器数据 -->
+  <view class="detect-sensors">
+    <text class="detect-sensors__title">实时传感器数据</text>
+    <view class="detect-sensors__grid">
+      <view class="sensor-item">
+        <text class="sensor-item__label">X轴</text>
+        <text class="sensor-item__value">{{sensorData.x}}</text>
+      </view>
+      <view class="sensor-item">
+        <text class="sensor-item__label">Y轴</text>
+        <text class="sensor-item__value">{{sensorData.y}}</text>
+      </view>
+      <view class="sensor-item">
+        <text class="sensor-item__label">Z轴</text>
+        <text class="sensor-item__value">{{sensorData.z}}</text>
+      </view>
+      <view class="sensor-item sensor-item--highlight">
+        <text class="sensor-item__label">合力(g)</text>
+        <text class="sensor-item__value">{{sensorData.total}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 检测开关 -->
+  <view class="detect-switch">
+    <view class="detect-switch__info">
+      <text class="detect-switch__title">开启跌倒检测</text>
+      <text class="detect-switch__desc">使用加速度传感器持续监测</text>
+    </view>
+    <switch class="detect-switch__control" checked="{{fallDetection.enabled}}" bindchange="toggleFallDetection" color="#1890FF"/>
+  </view>
+
+  <!-- 灵敏度设置 -->
+  <view class="detect-sensitivity" wx:if="{{fallDetection.enabled}}">
+    <text class="detect-sensitivity__label">检测灵敏度</text>
+    <view class="detect-sensitivity__options">
+      <view class="sensitivity-option {{fallDetection.sensitivity === 'low' ? 'sensitivity-option--active' : ''}}" bindtap="setSensitivity" data-level="low">低</view>
+      <view class="sensitivity-option {{fallDetection.sensitivity === 'normal' ? 'sensitivity-option--active' : ''}}" bindtap="setSensitivity" data-level="normal">普通</view>
+      <view class="sensitivity-option {{fallDetection.sensitivity === 'high' ? 'sensitivity-option--active' : ''}}" bindtap="setSensitivity" data-level="high">高</view>
+    </view>
+  </view>
+
+  <!-- 触发记录 -->
+  <view class="detect-stats">
+    <view class="detect-stat">
+      <text class="detect-stat__value">{{fallDetection.triggerCount}}</text>
+      <text class="detect-stat__label">今日触发次数</text>
+    </view>
+    <view class="detect-stat">
+      <text class="detect-stat__value">{{fallDetection.lastTrigger || '无'}}</text>
+      <text class="detect-stat__label">最近触发时间</text>
+    </view>
+  </view>
+
+  <!-- 功能说明 -->
+  <view class="detect-info">
+    <text class="detect-info__title">功能说明</text>
+    <view class="detect-info__list">
+      <text class="detect-info__item">· 使用手机加速度传感器实时检测跌倒动作</text>
+      <text class="detect-info__item">· 检测原理：自由落体（合力↓）+ 撞击（合力↑）双阶段判断</text>
+      <text class="detect-info__item">· 检测到跌倒后30秒内未取消，自动通知紧急联系人</text>
+      <text class="detect-info__item">· 请将手机随身携带以获得最佳效果</text>
+    </view>
+  </view>
+
+  <!-- 手动SOS按钮 -->
+  <button class="detect-sos-btn" bindtap="manualSOS">手动求助 SOS</button>
+</view>

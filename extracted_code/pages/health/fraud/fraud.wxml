@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="header">
+    <text class="header__title">反诈宣传</text>
+    <text class="header__subtitle">提高警惕，防范诈骗</text>
+  </view>
+
+  <view class="fraud-types">
+    <view wx:for="{{fraudTypes}}" wx:key="id" class="fraud-type {{activeType === item.id ? 'fraud-type--active' : ''}}" bindtap="switchType" data-id="{{item.id}}">
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="fraud-list">
+    <view wx:for="{{filteredList}}" wx:key="id" class="fraud-item" bindtap="showDetail" data-id="{{item.id}}">
+      <view class="fraud-item__icon">⚠️</view>
+      <view class="fraud-item__content">
+        <text class="fraud-item__title">{{item.title}}</text>
+        <text class="fraud-item__desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tips-card">
+    <text class="tips-card__title">防骗小贴士</text>
+    <text class="tips-card__text">1. 不轻信陌生来电</text>
+    <text class="tips-card__text">2. 不点击陌生链接</text>
+    <text class="tips-card__text">3. 不向陌生人转账</text>
+    <text class="tips-card__text">4. 遇到可疑情况及时报警</text>
+  </view>
+</view>

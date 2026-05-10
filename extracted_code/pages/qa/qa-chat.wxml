@@ -1,0 +1,86 @@
+<view class="page">
+  <!-- 对话区域 -->
+  <scroll-view class="chat-area" scroll-y="true" scroll-into-view="{{scrollToView}}">
+    <view class="chat-messages" wx:if="{{messages.length > 0}}">
+      <view wx:for="{{messages}}" wx:key="index" class="message message--{{item.role}}" id="msg-{{index}}">
+        <view class="message__avatar">
+          {{item.role === 'user' ? '👤' : '🤖'}}
+        </view>
+        <view class="message__content">
+          <view class="message__text">{{item.content}}</view>
+          <view class="message__actions" wx:if="{{item.role === 'assistant'}}">
+            <text class="message__action" bindtap="speakMessage" data-index="{{index}}" data-content="{{item.content}}">
+              {{speakingIndex === index ? '🔊建设中' : '🔊朗读'}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="welcome" wx:else>
+      <view class="welcome__icon">🤖</view>
+      <view class="welcome__title">银龄智能助手</view>
+      <view class="welcome__desc">按住下方麦克风，说出您的问题</view>
+      <view class="welcome__examples">
+        <view class="welcome__example" bindtap="sendExample" data-text="今天天气怎么样？">
+          "今天天气怎么样？"
+        </view>
+        <view class="welcome__example" bindtap="sendExample" data-text="高血压应该注意什么？">
+          "高血压应该注意什么？"
+        </view>
+        <view class="welcome__example" bindtap="sendExample" data-text="帮我设置用药提醒">
+          "帮我设置用药提醒"
+        </view>
+      </view>
+    </view>
+    
+    <view class="thinking" wx:if="{{isThinking}}">
+      <text class="thinking__icon">🤔</text>
+      <text class="thinking__text">AI正在思考...</text>
+    </view>
+    <view id="bottom"></view>
+  </scroll-view>
+  
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <!-- 切换按钮 -->
+    <view class="input-toggle">
+      <view class="input-toggle__btn {{inputMode === 'voice' ? 'input-toggle__btn--active' : ''}}" bindtap="switchMode" data-mode="voice">
+        🎤 语音
+      </view>
+      <view class="input-toggle__btn {{inputMode === 'keyboard' ? 'input-toggle__btn--active' : ''}}" bindtap="switchMode" data-mode="keyboard">
+        ⌨️ 键盘
+      </view>
+    </view>
+
+    <!-- 语音输入 -->
+    <view class="voice-input-wrapper" wx:if="{{inputMode === 'voice'}}">
+      <view class="voice-btn" bindtouchstart="startRecord" bindtouchend="stopRecord">
+        <text class="voice-btn__icon">🎤</text>
+        <text class="voice-btn__text">{{isRecording ? '松开结束' : '按住说话'}}</text>
+      </view>
+    </view>
+
+    <!-- 键盘输入 -->
+    <view class="keyboard-wrapper" wx:if="{{inputMode === 'keyboard'}}">
+      <view class="input-bar">
+        <input class="input-bar__field" placeholder="请输入您的问题" value="{{inputText}}" bindinput="onInput" confirm-type="send" bindconfirm="sendMessage"/>
+        <view class="input-bar__btn" bindtap="sendMessage">
+          <text>发送</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="tool-bar">
+      <view class="tool-btn" bindtap="clearChat">
+        <text class="tool-btn__icon">🗑️</text>
+        <text class="tool-btn__text">清空对话</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 提示消息 -->
+  <view class="hint-toast" wx:if="{{hintMessage}}">
+    {{hintMessage}}
+  </view>
+</view>

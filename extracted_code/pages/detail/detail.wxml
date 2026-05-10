@@ -1,0 +1,13 @@
+<view class="page">
+  <view class="article" wx:if="{{article}}">
+    <text class="article__title">{{article.title}}</text>
+    <text class="article__date">{{article.date}}</text>
+    <view class="article__content">
+      <text>{{article.content}}</text>
+    </view>
+  </view>
+  
+  <view class="empty" wx:else>
+    <text>文章不存在</text>
+  </view>
+</view>

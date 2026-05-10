@@ -1,0 +1,132 @@
+<view class="quick-icon">
+
+  <!-- ① 用药提醒 medicine -->
+  <block wx:if="{{type === 'medicine'}}">
+    <view class="icon-circle" style="background: linear-gradient(145deg, {{colorStart}}, {{colorEnd}});">
+      <view class="medicine-icon">
+        <view class="capsule">
+          <view class="capsule-left"></view>
+          <view class="capsule-right"></view>
+          <view class="capsule-line"></view>
+        </view>
+        <view class="pulse-line">
+          <view class="pulse-dot"></view>
+          <view class="pulse-dot"></view>
+          <view class="pulse-dot"></view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ② 一键打车 taxi -->
+  <block wx:if="{{type === 'taxi'}}">
+    <view class="icon-circle" style="background: linear-gradient(145deg, {{colorStart}}, {{colorEnd}});">
+      <view class="taxi-icon">
+        <view class="taxi-body">
+          <view class="taxi-window"></view>
+          <view class="taxi-light"></view>
+        </view>
+        <view class="taxi-wheel taxi-wheel-l"></view>
+        <view class="taxi-wheel taxi-wheel-r"></view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ③ 医院挂号 hospital -->
+  <block wx:if="{{type === 'hospital'}}">
+    <view class="icon-circle" style="background: linear-gradient(145deg, {{colorStart}}, {{colorEnd}});">
+      <view class="hospital-icon">
+        <view class="hospital-building">
+          <view class="hospital-roof"></view>
+          <view class="hospital-cross">
+            <view class="cross-h"></view>
+            <view class="cross-v"></view>
+          </view>
+          <view class="hospital-door"></view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ④ 健康档案 health -->
+  <block wx:if="{{type === 'health'}}">
+    <view class="icon-circle" style="background: linear-gradient(145deg, {{colorStart}}, {{colorEnd}});">
+      <view class="health-icon">
+        <view class="file-card">
+          <view class="file-clip"></view>
+          <view class="file-chart">
+            <view class="chart-line"></view>
+            <view class="chart-dot chart-dot-1"></view>
+            <view class="chart-dot chart-dot-2"></view>
+            <view class="chart-dot chart-dot-3"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ⑤ 紧急求助 phone -->
+  <block wx:if="{{type === 'phone'}}">
+    <view class="icon-circle icon-circle-alert" style="background: linear-gradient(145deg, {{colorStart}}, {{colorEnd}});">
+      <view class="sos-icon">
+        <view class="sos-shield">
+          <text class="sos-text">SOS</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ⑥ 家人联系 family -->
+  <block wx:if="{{type === 'family'}}">
+    <view class="icon-circle" style="background: linear-gradient(145deg, {{colorStart}}, {{colorEnd}});">
+      <view class="family-icon">
+        <view class="family-member member-large">
+          <view class="member-head"></view>
+          <view class="member-body"></view>
+        </view>
+        <view class="family-member member-small member-left">
+          <view class="member-head"></view>
+          <view class="member-body"></view>
+        </view>
+        <view class="family-member member-small member-right">
+          <view class="member-head"></view>
+          <view class="member-body"></view>
+        </view>
+        <view class="family-heart">♥</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ⑦ 线上咨询 consult -->
+  <block wx:if="{{type === 'consult'}}">
+    <view class="icon-circle" style="background: linear-gradient(145deg, {{colorStart}}, {{colorEnd}});">
+      <view class="consult-icon">
+        <view class="chat-bubble-main">
+          <text class="chat-q">?</text>
+        </view>
+        <view class="chat-bubble-small">
+          <view class="typing-dot"></view>
+          <view class="typing-dot"></view>
+          <view class="typing-dot"></view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ⑧ 反诈宣传 fraud -->
+  <block wx:if="{{type === 'fraud'}}">
+    <view class="icon-circle" style="background: linear-gradient(145deg, {{colorStart}}, {{colorEnd}});">
+      <view class="fraud-icon">
+        <view class="shield-bg">
+          <view class="shield-inner">
+            <view class="eye-shape">
+              <view class="eye-pupil"></view>
+            </view>
+            <view class="shield-x">×</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+</view>

@@ -1,0 +1,253 @@
+<!--pages/index/index.wxml-->
+<view class="page">
+  <!-- 天气卡片 - 根据时间和天气动态切换主题 -->
+  <view class="weather-card {{weatherTheme}}">
+    <view class="weather-main">
+      <view class="weather-left">
+        <text class="weather-greeting">下午好</text>
+        <text class="weather-date">2026年03月24日</text>
+        <view class="weather-location">
+          <text class="location-icon">📍</text>
+          <text class="location-text">{{weather.location}}</text>
+        </view>
+      </view>
+      <view class="weather-right">
+        <view class="weather-icon-temp">
+          <text class="weather-icon">{{getWeatherIcon(weather.icon)}}</text>
+          <text class="weather-temp">{{weather.temp}}°</text>
+        </view>
+        <text class="weather-text">{{weather.text}}</text>
+        <text class="weather-range">21° ~ 28° 空气优</text>
+      </view>
+    </view>
+    <!-- 天气建议 -->
+    <view class="weather-advice" wx:if="{{weatherAdvice}}">
+      <text class="advice-icon">🔔</text>
+      <text class="advice-text">{{weatherAdvice}}</text>
+    </view>
+  </view>
+
+  <!-- 逐时天气预报 -->
+  <view class="hourly-section" wx:if="{{hourlyWeather.length > 0}}">
+    <view class="hourly-header">
+      <text class="hourly-title">逐时天气预报</text>
+      <text class="hourly-update">更新于{{weather.updateTime}}</text>
+    </view>
+    <scroll-view class="hourly-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+      <view class="hourly-list">
+        <view wx:for="{{hourlyWeather}}" wx:key="index" class="hourly-item {{index === 0 ? 'hourly-item--current' : ''}}">
+          <text class="hourly-time">{{item.time}}</text>
+          <text class="hourly-icon">{{weatherIconMap[item.icon] || '☀️'}}</text>
+          <text class="hourly-text">{{item.text || '晴'}}</text>
+          <text class="hourly-temp">{{item.temp}}°</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 语音对话区 - 核心功能 -->
+  <view class="voice-section">
+    <!-- 状态标题 - 动态变化 -->
+    <view class="voice-section__title">
+      <text wx:if="{{voiceStatus === 'idle'}}">请说出您的需求</text>
+      <text wx:elif="{{voiceStatus === 'listening'}}">正在聆听... {{recordDuration}}秒</text>
+      <text wx:elif="{{voiceStatus === 'recognizing'}}">识别中...</text>
+      <text wx:elif="{{voiceStatus === 'thinking'}}">思考中...</text>
+      <text wx:elif="{{voiceStatus === 'success'}}">识别成功</text>
+    </view>
+    
+    <!-- 录音状态指示器 - 增强版波形动画 -->
+    <view class="voice-status" wx:if="{{voiceStatus === 'listening'}}">
+      <view class="voice-wave-container">
+        <view class="voice-wave">
+          <view class="wave-bar wave-bar--1"></view>
+          <view class="wave-bar wave-bar--2"></view>
+          <view class="wave-bar wave-bar--3"></view>
+          <view class="wave-bar wave-bar--4"></view>
+          <view class="wave-bar wave-bar--5"></view>
+          <view class="wave-bar wave-bar--6"></view>
+          <view class="wave-bar wave-bar--7"></view>
+          <view class="wave-bar wave-bar--8"></view>
+          <view class="wave-bar wave-bar--9"></view>
+          <view class="wave-bar wave-bar--10"></view>
+        </view>
+        <view class="voice-pulse-ring"></view>
+        <view class="voice-pulse-ring voice-pulse-ring--2"></view>
+      </view>
+      <text class="voice-status__text">松开发送</text>
+    </view>
+
+    <!-- 识别中动画 -->
+    <view class="voice-status" wx:if="{{voiceStatus === 'recognizing'}}">
+      <view class="recognizing-animation">
+        <view class="recognizing-dot"></view>
+        <view class="recognizing-dot"></view>
+        <view class="recognizing-dot"></view>
+      </view>
+      <text class="voice-status__text">正在识别语音</text>
+    </view>
+
+    <!-- 思考中动画 -->
+    <view class="voice-status" wx:if="{{voiceStatus === 'thinking'}}">
+      <view class="thinking-animation">
+        <view class="thinking-brain">🧠</view>
+        <view class="thinking-sparkles">
+          <text class="sparkle">✨</text>
+          <text class="sparkle">✨</text>
+          <text class="sparkle">✨</text>
+        </view>
+      </view>
+      <text class="voice-status__text">AI思考中</text>
+    </view>
+    
+    <!-- 语音按钮 -->
+    <view 
+      class="voice-btn {{voiceStatus !== 'idle' ? 'voice-btn--recording' : ''}}" 
+      bindtouchstart="handleVoiceStart"
+      bindtouchend="handleVoiceEnd"
+    >
+      <view class="voice-btn__ripple" wx:if="{{voiceStatus === 'listening'}}"></view>
+      <text class="voice-btn__icon">{{voiceStatus !== 'idle' ? '🔴' : '🎤'}}</text>
+      <text class="voice-btn__text">{{voiceStatus !== 'idle' ? '松开结束' : '按住说话'}}</text>
+    </view>
+    
+    <!-- 语音结果显示 - 带关键词高亮 -->
+    <view class="voice-result" wx:if="{{lastVoiceText}}">
+      <view class="voice-result__label">您说：</view>
+      <view class="voice-result__text">
+        <rich-text nodes="{{highlightedText}}"></rich-text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 语音回复展示 -->
+  <view class="response-section" wx:if="{{responseText}}">
+    <view class="response-card">
+      <view class="response-card__header">
+        <text class="response-card__icon">🤖</text>
+        <text class="response-card__title">智能助手</text>
+      </view>
+      <view class="response-card__content">{{responseText}}</view>
+      <view class="response-card__actions">
+        <text class="response-card__btn" bindtap="speakResponse">🔊朗读</text>
+        <text class="response-card__btn response-card__btn--primary" bindtap="executeAction">执行</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日提醒 -->
+  <view class="section">
+    <view class="section__header">
+      <text class="section__title">今日提醒</text>
+      <view class="section__right">
+        <text class="weather-info" wx:if="{{weather.temp !== '--'}}">
+          {{weather.temp}}° {{weather.text}}
+        </text>
+      </view>
+    </view>
+    
+    <view class="reminder-list" wx:if="{{todayReminders.length > 0}}">
+      <view
+        wx:for="{{todayReminders}}"
+        wx:key="_id"
+        class="reminder-item {{item.completed ? 'reminder-item--completed' : ''}}"
+      >
+        <view class="reminder-item__check" bindtap="toggleComplete" data-id="{{item._id}}">
+          {{item.completed ? '✓' : '○'}}
+        </view>
+        <view class="reminder-item__content">
+          <text class="reminder-item__title">{{item.title}}</text>
+          <text class="reminder-item__time">{{item.reminder_time}}</text>
+        </view>
+        <text class="reminder-item__category">{{item.category_name}}</text>
+      </view>
+    </view>
+    
+    <view class="empty-reminder" wx:else>
+      <text>暂无今日提醒</text>
+    </view>
+  </view>
+
+  <!-- 快捷功能 -->
+  <view class="quick-section">
+    <!-- 标题栏 -->
+    <view class="quick-section__header">
+      <view class="quick-section__title-wrap">
+        <view class="quick-section__title-bar"></view>
+        <text class="quick-section__title">快捷功能</text>
+      </view>
+      <view class="quick-section__subtitle-wrap">
+        <text class="quick-section__subtitle">为您精选</text>
+        <text class="quick-section__count">{{quickApps.length}}项服务</text>
+      </view>
+    </view>
+
+    <!-- 功能网格 -->
+    <view class="quick-grid">
+      <view
+        wx:for="{{quickApps}}"
+        wx:key="id"
+        class="quick-item {{index < 4 ? 'quick-item--top' : 'quick-item--bottom'}}"
+        bindtap="handleQuickClick"
+        data-app="{{item}}"
+        hover-class="quick-item--hover"
+        hover-stay-time="150"
+      >
+        <!-- 图标容器 -->
+        <view class="quick-item__icon-wrap">
+          <!-- SVG 精美图标 -->
+          <quick-icon
+            type="{{item.action}}"
+            colorStart="{{item.colorStart}}"
+            colorEnd="{{item.colorEnd}}"
+            size="{{140}}"
+          />
+          <!-- 底部光晕 -->
+          <view
+            class="quick-item__glow"
+            style="background: radial-gradient(circle, {{item.colorStart}}50 0%, transparent 70%);"
+          ></view>
+          <!-- 标签徽章 -->
+          <view wx:if="{{item.tag}}" class="quick-item__badge {{item.tag === '重要' ? 'quick-item__badge--red' : item.tag === '新增' ? 'quick-item__badge--green' : 'quick-item__badge--orange'}}">
+            <text class="quick-item__badge-text">{{item.tag}}</text>
+          </view>
+        </view>
+        <!-- 名称 -->
+        <text class="quick-item__name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康数据 -->
+  <view class="section" wx:if="{{hasHealthData}}">
+    <view class="section__header">
+      <text class="section__title">健康数据</text>
+      <text class="section__more" bindtap="goToHealth">详情 ></text>
+    </view>
+    <view class="health-cards">
+      <view class="health-card" wx:if="{{healthData.bloodPressure}}">
+        <text class="health-card__label">血压</text>
+        <text class="health-card__value">{{healthData.bloodPressure}}</text>
+        <text class="health-card__unit">mmHg</text>
+      </view>
+      <view class="health-card" wx:if="{{healthData.bloodSugar}}">
+        <text class="health-card__label">血糖</text>
+        <text class="health-card__value">{{healthData.bloodSugar}}</text>
+        <text class="health-card__unit">mmol/L</text>
+      </view>
+      <view class="health-card" wx:if="{{healthData.heartRate}}">
+        <text class="health-card__label">心率</text>
+        <text class="health-card__value">{{healthData.heartRate}}</text>
+        <text class="health-card__unit">次/分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- SOS按钮 -->
+  <view class="sos-section">
+    <view class="sos-btn" bindtap="handleSOS">
+      <text class="sos-btn__icon">⚠️</text>
+      <text class="sos-btn__text">SOS 紧急求助</text>
+    </view>
+  </view>
+</view>

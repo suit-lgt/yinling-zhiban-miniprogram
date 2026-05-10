@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="header">
+    <text class="header__title">跌倒检测</text>
+    <text class="header__subtitle">实时监测您的安全状态</text>
+  </view>
+
+  <view class="status-card status-card--{{status}}">
+    <view class="status-icon">{{statusIcon}}</view>
+    <text class="status-text">{{statusText}}</text>
+  </view>
+
+  <view class="sensitivity-settings">
+    <text class="section-title">检测灵敏度</text>
+    <view class="sensitivity-options">
+      <view wx:for="{{sensitivityLevels}}" wx:key="value" class="sensitivity-item {{sensitivity === item.value ? 'sensitivity-item--selected' : ''}}" bindtap="setSensitivity" data-value="{{item.value}}">
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="notification-settings">
+    <text class="section-title">通知设置</text>
+    <view class="setting-item">
+      <text>自动拨打紧急电话</text>
+      <switch checked="{{autoCall}}" bindchange="toggleAutoCall" color="#3792ED" />
+    </view>
+    <view class="setting-item">
+      <text>发送位置给紧急联系人</text>
+      <switch checked="{{sendLocation}}" bindchange="toggleSendLocation" color="#3792ED" />
+    </view>
+  </view>
+
+  <view class="test-btn" bindtap="testDetection">
+    <text>测试跌倒检测功能</text>
+  </view>
+
+  <view class="tips">
+    <text class="tips__title">使用说明</text>
+    <text class="tips__text">1. 请保持设备随身携带</text>
+    <text class="tips__text">2. 确保已设置紧急联系人</text>
+    <text class="tips__text">3. 跌倒检测基于设备传感器</text>
+  </view>
+</view>

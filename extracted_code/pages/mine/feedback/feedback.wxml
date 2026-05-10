@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="header">
+    <text class="header__title">意见反馈</text>
+    <text class="header__subtitle">您的意见对我们很重要</text>
+  </view>
+
+  <view class="feedback-type">
+    <text class="section-title">反馈类型</text>
+    <view class="type-options">
+      <view wx:for="{{feedbackTypes}}" wx:key="id" class="type-item {{selectedType === item.id ? 'type-item--selected' : ''}}" bindtap="selectType" data-id="{{item.id}}">
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="feedback-content">
+    <text class="section-title">反馈内容</text>
+    <textarea class="content-textarea" value="{{content}}" placeholder="请详细描述您遇到的问题或建议..." maxlength="500" bindinput="onContentInput" />
+    <text class="content-count">{{content.length}}/500</text>
+  </view>
+
+  <view class="contact-info">
+    <text class="section-title">联系方式（选填）</text>
+    <input class="contact-input" value="{{contact}}" placeholder="请输入您的手机号或邮箱" bindinput="onContactInput" />
+  </view>
+
+  <view class="submit-btn" bindtap="submitFeedback">
+    <text>提交反馈</text>
+  </view>
+</view>

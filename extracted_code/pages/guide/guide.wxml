@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="swiper">
+    <view class="guide-item" wx:for="{{guideList}}" wx:key="index" wx:if="{{currentIndex === index}}">
+      <view class="guide-item__icon">{{item.icon}}</view>
+      <text class="guide-item__title">{{item.title}}</text>
+      <text class="guide-item__desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <view class="dots">
+    <view wx:for="{{guideList}}" wx:key="index" class="dot {{currentIndex === index ? 'dot--active' : ''}}" bindtap="goToSlide" data-index="{{index}}"></view>
+  </view>
+
+  <view class="actions">
+    <view class="start-btn" bindtap="startUse">
+      <text>开始使用</text>
+    </view>
+    <text class="actions__skip" bindtap="skipGuide">跳过</text>
+  </view>
+</view>

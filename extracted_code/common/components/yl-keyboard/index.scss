@@ -1,0 +1,11 @@
+// 银龄智伴键盘样式 - 统一入口
+// 包含浅色主题和深色主题
+
+// 变量定义
+@import './styles/_variables.scss';
+
+// 浅色主题（默认）
+@import './styles/_light.scss';
+
+// 深色主题
+@import './styles/_dark.scss';

@@ -1,0 +1,1168 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F0F5FF 0%, #F8FAFC 100%);
+  padding: 24rpx;
+  padding-bottom: 160rpx;
+}
+
+/* 页面标题 */
+.header {
+  margin-bottom: 32rpx;
+  padding: 0 8rpx;
+}
+
+.header__main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.header__content {
+  flex: 1;
+}
+
+.header__title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  letter-spacing: 2rpx;
+}
+
+.header__desc {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+  margin-top: 12rpx;
+}
+
+.header__actions {
+  margin-left: 16rpx;
+}
+
+.header__action-btn {
+  padding: 16rpx 24rpx;
+  background: #F0F5FF;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+  color: #1890FF;
+  font-weight: 600;
+  border: 2rpx solid #1890FF30;
+}
+
+.header__action-btn--active {
+  background: #1890FF;
+  color: #FFFFFF;
+}
+
+/* 地图容器 */
+.map-container {
+  position: relative;
+  margin-bottom: 32rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  background: #F5F5F5;
+}
+
+.hospital-map {
+  width: 100%;
+  height: 700rpx;
+}
+
+.map-legend {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  padding: 16rpx 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.map-legend__item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.map-legend__item:last-child {
+  margin-bottom: 0;
+}
+
+.map-legend__item text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.map-legend__dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+}
+
+.map-legend__dot--hospital {
+  background: #1890FF;
+}
+
+.map-legend__dot--location {
+  background: #52C41A;
+}
+
+.map-actions {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.map-action-btn {
+  padding: 16rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  font-size: 24rpx;
+  color: #333333;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+.map-action-btn--primary {
+  background: #1890FF;
+  color: #FFFFFF;
+}
+
+.map-hospital-list {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(255,255,255,0.98) 40%);
+  padding: 80rpx 20rpx 20rpx;
+}
+
+.map-hospital-list__title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 16rpx;
+  padding-left: 8rpx;
+}
+
+.map-hospital-scroll {
+  white-space: nowrap;
+}
+
+.map-hospital-card {
+  display: inline-flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-right: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  min-width: 420rpx;
+  border: 2rpx solid #F0F0F0;
+}
+
+.map-hospital-card:active {
+  transform: scale(0.98);
+}
+
+.map-hospital-card__icon {
+  width: 72rpx;
+  height: 72rpx;
+  background: linear-gradient(135deg, #E6F7FF 0%, #F0F5FF 100%);
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.map-hospital-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.map-hospital-card__name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-bottom: 6rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-hospital-card__level {
+  display: block;
+  font-size: 22rpx;
+  color: #1890FF;
+  background: #E6F7FF;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-bottom: 6rpx;
+  display: inline-block;
+}
+
+.map-hospital-card__distance {
+  display: block;
+  font-size: 24rpx;
+  color: #52C41A;
+  font-weight: 500;
+}
+
+.map-hospital-card__btn {
+  padding: 16rpx 28rpx;
+  background: linear-gradient(135deg, #1890FF 0%, #096DD9 100%);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 600;
+  border-radius: 28rpx;
+  margin-left: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(24, 144, 255, 0.3);
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+
+.search-bar__wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 48rpx;
+  padding: 0 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.search-bar__icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+  opacity: 0.6;
+}
+
+.search-bar__input {
+  flex: 1;
+  height: 88rpx;
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.search-bar__placeholder {
+  font-size: 28rpx;
+  color: #AAAAAA;
+}
+
+.search-bar__btn {
+  padding: 24rpx 32rpx;
+  background: #1890FF;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+}
+
+/* 我的预约入口 */
+.my-appointment-entry {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #E6F7FF 0%, #F0F5FF 100%);
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 32rpx;
+  border: 2rpx solid #1890FF30;
+}
+
+.my-appointment-entry__icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.my-appointment-entry__content {
+  flex: 1;
+}
+
+.my-appointment-entry__title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.my-appointment-entry__desc {
+  display: block;
+  font-size: 24rpx;
+  color: #666666;
+  margin-top: 4rpx;
+}
+
+.my-appointment-entry__arrow {
+  font-size: 40rpx;
+  color: #1890FF;
+  font-weight: 300;
+}
+
+/* 区域标题 */
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 0 8rpx;
+}
+
+.section-title text:first-child {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.section-title__count {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 医院列表 */
+.hospital-list {
+  margin-bottom: 32rpx;
+}
+
+.hospital-item {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.hospital-item__icon {
+  width: 80rpx;
+  height: 80rpx;
+  background: #E6F7FF;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.hospital-item__info {
+  flex: 1;
+}
+
+.hospital-item__header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.hospital-item__name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-right: 12rpx;
+}
+
+.hospital-item__level {
+  font-size: 20rpx;
+  color: #1890FF;
+  background: #E6F7FF;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.hospital-item__address {
+  display: block;
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 8rpx;
+}
+
+.hospital-item__meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.hospital-item__distance {
+  font-size: 24rpx;
+  color: #52C41A;
+}
+
+.hospital-item__depts {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.hospital-item__action {
+  margin-left: 16rpx;
+}
+
+.hospital-item__btn {
+  display: block;
+  padding: 16rpx 32rpx;
+  background: #1890FF;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 32rpx;
+}
+
+/* 医院详情页 */
+.hospital-detail {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.detail-header__back {
+  font-size: 32rpx;
+  color: #1890FF;
+  font-weight: 600;
+  padding: 16rpx 0;
+}
+
+.detail-header__title {
+  flex: 1;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-right: 80rpx;
+}
+
+/* 医院信息卡片 */
+.hospital-info-card {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.hospital-info-card__icon {
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #E6F7FF 0%, #F0F5FF 100%);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.hospital-info-card__content {
+  flex: 1;
+}
+
+.hospital-info-card__name {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-bottom: 8rpx;
+}
+
+.hospital-info-card__level {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #1890FF;
+  background: #E6F7FF;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+.hospital-info-card__address {
+  display: block;
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 16rpx;
+}
+
+.hospital-info-card__actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.hospital-info-card__action {
+  padding: 12rpx 24rpx;
+  background: #F5F5F5;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 科室网格 */
+.department-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.department-item {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx 16rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.department-item__name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-bottom: 8rpx;
+}
+
+.department-item__count {
+  display: block;
+  font-size: 22rpx;
+  color: #999999;
+}
+
+/* 医生列表 */
+.doctor-list {
+  animation: fadeIn 0.3s ease;
+}
+
+.department-info {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.department-info__hospital {
+  display: block;
+  font-size: 26rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.department-info__name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.doctor-item {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.doctor-item--unavailable {
+  opacity: 0.7;
+}
+
+.doctor-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  background: #F0F5FF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.doctor-info {
+  flex: 1;
+}
+
+.doctor-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.doctor-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-right: 12rpx;
+}
+
+.doctor-title {
+  font-size: 24rpx;
+  color: #666666;
+  margin-right: 12rpx;
+}
+
+.doctor-status {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.doctor-status--available {
+  color: #52C41A;
+  background: #F6FFED;
+}
+
+.doctor-status--full {
+  color: #999999;
+  background: #F5F5F5;
+}
+
+.doctor-specialty {
+  display: block;
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 12rpx;
+}
+
+.doctor-schedule {
+  display: flex;
+  gap: 16rpx;
+}
+
+.doctor-schedule__item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.doctor-schedule__label {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.doctor-schedule__count {
+  font-size: 22rpx;
+  color: #52C41A;
+  font-weight: 600;
+}
+
+.doctor-schedule__count--none {
+  color: #999999;
+}
+
+.doctor-action {
+  margin-left: 16rpx;
+}
+
+.doctor-btn {
+  display: block;
+  padding: 16rpx 28rpx;
+  background: #1890FF;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 28rpx;
+}
+
+.doctor-btn--disabled {
+  background: #D9D9D9;
+}
+
+/* 预约弹窗 */
+.booking-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.booking-modal__mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.booking-modal__content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.booking-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.booking-modal__title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.booking-modal__close {
+  font-size: 36rpx;
+  color: #999999;
+  padding: 8rpx;
+}
+
+.booking-info {
+  padding: 24rpx 32rpx;
+  background: #F8FAFC;
+}
+
+.booking-info__item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.booking-info__item:last-child {
+  margin-bottom: 0;
+}
+
+.booking-info__label {
+  font-size: 26rpx;
+  color: #999999;
+  width: 100rpx;
+}
+
+.booking-info__value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1A1A2E;
+  font-weight: 500;
+}
+
+.booking-section {
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.booking-section__title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.date-list {
+  white-space: nowrap;
+}
+
+.date-item {
+  display: inline-block;
+  text-align: center;
+  padding: 20rpx 28rpx;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  margin-right: 16rpx;
+}
+
+.date-item--selected {
+  background: #1890FF;
+}
+
+.date-item--today {
+  border: 2rpx solid #1890FF;
+}
+
+.date-item__week {
+  display: block;
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 4rpx;
+}
+
+.date-item--selected .date-item__week,
+.date-item--selected .date-item__date {
+  color: #FFFFFF;
+}
+
+.date-item__date {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.time-item {
+  text-align: center;
+  padding: 20rpx;
+  background: #F5F5F5;
+  border-radius: 12rpx;
+}
+
+.time-item--selected {
+  background: #1890FF;
+}
+
+.time-item--disabled {
+  background: #F5F5F5;
+  opacity: 0.5;
+}
+
+.time-item text:first-child {
+  display: block;
+  font-size: 26rpx;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.time-item--selected text {
+  color: #FFFFFF !important;
+}
+
+.time-item--disabled text {
+  color: #999999 !important;
+}
+
+.time-item__status {
+  display: block;
+  font-size: 20rpx;
+  color: #52C41A;
+}
+
+.time-item--disabled .time-item__status {
+  color: #999999;
+}
+
+/* 表单 */
+.form-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.form-item__label {
+  width: 120rpx;
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.form-item__input {
+  flex: 1;
+  height: 80rpx;
+  padding: 0 24rpx;
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+.booking-modal__footer {
+  padding: 24rpx 32rpx 48rpx;
+}
+
+.booking-btn {
+  width: 100%;
+  padding: 28rpx;
+  background: linear-gradient(135deg, #1890FF 0%, #096DD9 100%);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 48rpx;
+  box-shadow: 0 8rpx 24rpx rgba(24, 144, 255, 0.3);
+}
+
+/* 温馨提示 */
+.tips {
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFF1F0 100%);
+  border-radius: 24rpx;
+  padding: 28rpx;
+  border: 2rpx solid #FFD59150;
+}
+
+.tips__header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.tips__icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.tips__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #D46B08;
+}
+
+.tips__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.tips__item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.tips__num {
+  width: 36rpx;
+  height: 36rpx;
+  background: #FAAD14;
+  color: #FFFFFF;
+  font-size: 22rpx;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.tips__text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* 预约成功详情页面 */
+.booking-success-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #F6FFED 0%, #F0F5FF 100%);
+  z-index: 2000;
+  padding: 48rpx 32rpx;
+  overflow-y: auto;
+  animation: fadeIn 0.4s ease;
+}
+
+.booking-success__header {
+  text-align: center;
+  margin-bottom: 48rpx;
+  padding-top: 40rpx;
+}
+
+.booking-success__icon {
+  font-size: 120rpx;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.booking-success__title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #52C41A;
+  margin-bottom: 16rpx;
+}
+
+.booking-success__subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.booking-success__card {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 40rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+}
+
+.booking-success__queue {
+  text-align: center;
+  padding-bottom: 32rpx;
+  border-bottom: 2rpx dashed #E8E8E8;
+}
+
+.booking-success__queue-label {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+  margin-bottom: 16rpx;
+}
+
+.booking-success__queue-number {
+  display: block;
+  font-size: 96rpx;
+  font-weight: 700;
+  color: #1890FF;
+  margin-bottom: 16rpx;
+  letter-spacing: 8rpx;
+}
+
+.booking-success__queue-hint {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.booking-success__divider {
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, #E8E8E8, transparent);
+  margin: 32rpx 0;
+}
+
+.booking-success__info {
+  padding-top: 8rpx;
+}
+
+.booking-success__info-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 24rpx;
+}
+
+.booking-success__info-item:last-child {
+  margin-bottom: 0;
+}
+
+.booking-success__info-label {
+  width: 140rpx;
+  font-size: 26rpx;
+  color: #999999;
+  flex-shrink: 0;
+}
+
+.booking-success__info-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1A1A2E;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.booking-success__notice {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.booking-success__notice-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-bottom: 20rpx;
+}
+
+.booking-success__notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.booking-success__notice-item {
+  display: flex;
+  align-items: flex-start;
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.5;
+}
+
+.booking-success__notice-dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: #1890FF;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  margin-top: 10rpx;
+  flex-shrink: 0;
+}
+
+.booking-success__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 32rpx;
+}
+
+.booking-success__btn {
+  padding: 28rpx;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.booking-success__btn--primary {
+  background: linear-gradient(135deg, #1890FF 0%, #096DD9 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 24rpx rgba(24, 144, 255, 0.3);
+}
+
+.booking-success__btn--secondary {
+  background: linear-gradient(135deg, #52C41A 0%, #389E0D 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 24rpx rgba(82, 196, 26, 0.3);
+}
+
+.booking-success__btn--outline {
+  background: #FFFFFF;
+  color: #1890FF;
+  border: 2rpx solid #1890FF;
+}
+
+.booking-success__close {
+  text-align: center;
+  padding: 24rpx;
+}
+
+.booking-success__close text {
+  font-size: 28rpx;
+  color: #999999;
+}

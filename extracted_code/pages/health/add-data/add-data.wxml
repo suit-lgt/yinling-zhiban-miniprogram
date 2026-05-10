@@ -1,0 +1,140 @@
+<view class="page">
+  <view class="header">
+    <text class="header__title">添加健康数据</text>
+  </view>
+
+  <view class="form">
+    <!-- 数据类型选择 -->
+    <view class="form__label">请选择测量类型</view>
+    <view class="type-select">
+      <view wx:for="{{dataTypes}}" wx:key="value" class="type-item {{dataTypeIndex === item.value ? 'type-item--selected' : ''}}" bindtap="selectType" data-index="{{item.value}}">
+        <text class="type-item__icon">{{item.icon}}</text>
+        <text class="type-item__name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 近7天趋势图 -->
+    <view class="trend-section" wx:if="{{trendData.length > 0}}">
+      <view class="trend-header">
+        <text class="trend-title">📊 近7天趋势</text>
+        <view class="trend-stats">
+          <view class="stat-item">
+            <text class="stat-label">最高</text>
+            <text class="stat-value stat-value--max">{{maxValue}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-label">最低</text>
+            <text class="stat-value stat-value--min">{{minValue}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-label">平均</text>
+            <text class="stat-value stat-value--avg">{{avgValue}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="trend-chart">
+        <view class="chart-container">
+          <!-- 折线图层 -->
+          <view class="line-chart-layer">
+            <canvas canvas-id="trendLineCanvas" class="line-canvas"></canvas>
+          </view>
+          
+          <!-- 柱状图 -->
+          <view class="chart-bars">
+            <view wx:for="{{trendData}}" wx:key="index" class="chart-bar-wrapper">
+              <view class="chart-bar" style="height: {{item > 0 ? (item / maxValue * 200) : 0}}rpx;">
+                <text class="chart-value">{{item}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="chart-labels">
+            <view wx:for="{{trendLabels}}" wx:key="index" class="chart-label">
+              <text>{{item}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 血压输入 -->
+    <view wx:if="{{dataTypeIndex === 0}}" class="blood-pressure-input">
+      <view class="bp-input-group">
+        <text class="bp-input-label">收缩压（高压）</text>
+        <view class="bp-input-wrapper">
+          <input class="bp-input" value="{{form.systolic}}" type="number" placeholder="例如：120" bindinput="onSystolicInput" />
+          <text class="bp-input-unit">mmHg</text>
+        </view>
+      </view>
+      <view class="bp-divider">/</view>
+      <view class="bp-input-group">
+        <text class="bp-input-label">舒张压（低压）</text>
+        <view class="bp-input-wrapper">
+          <input class="bp-input" value="{{form.diastolic}}" type="number" placeholder="例如：80" bindinput="onDiastolicInput" />
+          <text class="bp-input-unit">mmHg</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 血糖输入 -->
+    <view wx:if="{{dataTypeIndex === 1}}" class="form-group">
+      <view class="form__sub-label">请输入血糖数值</view>
+      <view class="input-with-unit">
+        <input class="form-input" value="{{form.bloodSugar}}" type="digit" placeholder="例如：5.6" bindinput="onBloodSugarInput" />
+        <text class="input-unit">mmol/L</text>
+      </view>
+      <view class="blood-sugar-range">
+        <view class="range-item">
+          <text class="range-label">空腹正常</text>
+          <text class="range-value">3.9-6.1</text>
+        </view>
+        <view class="range-item">
+          <text class="range-label">餐后正常</text>
+          <text class="range-value">≤7.8</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 心率输入 -->
+    <view wx:if="{{dataTypeIndex === 2}}" class="form-group">
+      <view class="form__sub-label">请输入心率数值</view>
+      <view class="input-with-unit">
+        <input class="form-input" value="{{form.heartRate}}" type="number" placeholder="例如：72" bindinput="onHeartRateInput" />
+        <text class="input-unit">次/分</text>
+      </view>
+      <view class="heart-rate-range">
+        <text>正常范围：60-100 次/分</text>
+      </view>
+    </view>
+
+    <!-- 测量时间 -->
+    <view class="form-group">
+      <text class="form__label">请选择测量时间</text>
+      <view class="time-row">
+        <picker mode="date" value="{{form.date}}" bindchange="changeDate">
+          <view class="form-picker {{!form.date ? 'form-picker--placeholder' : ''}}">
+            <text>{{form.date || '选择日期'}}</text>
+            <text class="form-picker__arrow">></text>
+          </view>
+        </picker>
+        <picker mode="time" value="{{form.time}}" bindchange="changeTime">
+          <view class="form-picker {{!form.time ? 'form-picker--placeholder' : ''}}">
+            <text>{{form.time || '选择时间'}}</text>
+            <text class="form-picker__arrow">></text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-group">
+      <text class="form__label">备注（可选）</text>
+      <textarea class="form-textarea" value="{{form.remark}}" placeholder="如有特殊情况，请在此填写..." maxlength="200" bindinput="onRemarkInput" />
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-btn" bindtap="saveData">
+      <text>保存数据</text>
+    </view>
+  </view>
+</view>

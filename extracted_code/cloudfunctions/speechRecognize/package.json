@@ -1,0 +1,8 @@
+{
+  "name": "speechRecognize",
+  "version": "1.0.0",
+  "description": "语音识别云函数 - 科大讯飞语音听写",
+  "dependencies": {
+    "ws": "^8.14.2"
+  }
+}

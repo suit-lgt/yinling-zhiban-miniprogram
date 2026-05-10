@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="section">
+    <view class="section__title">选择AI模型</view>
+    <view class="model-list">
+      <view wx:for="{{models}}" wx:key="id" class="model-item {{currentModel === item.id ? 'model-item--active' : ''}}" bindtap="selectModel" data-id="{{item.id}}">
+        <text class="model-item__icon">{{item.icon}}</text>
+        <view class="model-item__info">
+          <text class="model-item__name">{{item.name}}</text>
+          <text class="model-item__desc">{{item.desc}}</text>
+        </view>
+        <text class="model-item__check" wx:if="{{currentModel === item.id}}">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section__title">API Key 配置</view>
+    <view class="api-input">
+      <view class="api-input__label">{{currentModelName}} API Key:</view>
+      <input class="api-input__field" value="{{apiKey}}" password placeholder="请输入API Key" bindinput="onApiKeyInput" />
+    </view>
+    <view class="save-btn" bindtap="saveApiKey">
+      <text>保存配置</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section__title">语音设置</view>
+    <view class="setting-item">
+      <text class="setting-item__text">自动语音播报回答</text>
+      <switch checked="{{autoSpeak}}" bindchange="toggleAutoSpeak" color="#3792ED" />
+    </view>
+    <view class="setting-item">
+      <text class="setting-item__text">持续对话模式</text>
+      <switch checked="{{continuousMode}}" bindchange="toggleContinuous" color="#3792ED" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section__title">对话管理</view>
+    <view class="action-btn" bindtap="clearHistory">
+      <text class="action-btn__icon">🗑️</text>
+      <text class="action-btn__text">清空对话历史</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section__title">使用说明</view>
+    <view class="help-card">
+      <text>1. 首次使用请先配置API Key</text>
+      <text>2. 点击问答页面的大麦克风按钮说话</text>
+      <text>3. AI会自动回答您的问题</text>
+      <text>4. 开启自动播报后，AI回答会自动朗读</text>
+      <text>5. 持续对话模式下，说完可以继续说</text>
+    </view>
+  </view>
+</view>

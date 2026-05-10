@@ -1,0 +1,146 @@
+/**
+ * uni-app 全局样式变量
+ * 基于老年应用开发规范定义
+ */
+
+/* ==================== 颜色变量 ==================== */
+
+// 主色调
+$primary: #3792ED;
+$primary-dark: #15559E;
+$primary-light: #5BA3F5;
+
+// 背景色
+$bg-color: #FFFFFF;
+$bg-gray: #F5F5F5;
+$bg-dark: #1A1A1A;
+$bg-dark-gray: #2A2A2A;
+
+// 文字颜色
+$text-main: #333333;
+$text-secondary: #555555;
+$text-tertiary: #888888;
+$text-placeholder: #999999;
+$text-inverse: #FFFFFF;
+
+// 边框颜色
+$border-color: #E5E5E5;
+$border-light: #F0F0F0;
+
+// 状态颜色
+$success: #27AE60;
+$warning: #F39C12;
+$error: #E74C3C;
+$info: #3792ED;
+
+// 分类颜色
+$category-health: #E74C3C;
+$category-service: #3498DB;
+$category-social: #9B59B6;
+$category-daily: #F39C12;
+
+/* ==================== 间距变量 ==================== */
+
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+/* ==================== 圆角变量 ==================== */
+
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+$radius-circle: 50%;
+
+/* ==================== 字体变量 ==================== */
+
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-xxl: 22px;
+$font-size-title: 24px;
+$font-size-title-large: 26px;
+$font-size-title-xl: 28px;
+
+$line-height-tight: 1.2;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.8;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+/* ==================== 布局变量 ==================== */
+
+$navbar-height: 50px;
+$tabbar-height: 60px;
+$content-padding: $spacing-md;
+
+/* ==================== 按钮变量 ==================== */
+
+$btn-height-sm: 44px;
+$btn-height-md: 48px;
+$btn-height-lg: 56px;
+
+$btn-font-size-sm: 14px;
+$btn-font-size-md: 16px;
+$btn-font-size-lg: 18px;
+
+$btn-radius-sm: $radius-sm;
+$btn-radius-md: $radius-md;
+$btn-radius-lg: $radius-lg;
+
+/* ==================== 阴影变量 ==================== */
+
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+$shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+/* ==================== 动画变量 ==================== */
+
+$transition-fast: 0.1s ease;
+$transition-normal: 0.2s ease;
+$transition-slow: 0.3s ease;
+
+/* ==================== Z-index 变量 ==================== */
+
+$z-index-dropdown: 100;
+$z-index-sticky: 102;
+$z-index-fixed: 103;
+$z-index-modal-backdrop: 104;
+$z-index-modal: 105;
+$z-index-popover: 106;
+$z-index-tooltip: 107;
+$z-index-toast: 108;
+$z-index-sos: 999;
+
+/* ==================== 导出 ==================== */
+
+:root {
+  --primary: #{$primary};
+  --primary-dark: #{$primary-dark};
+  --primary-light: #{$primary-light};
+  
+  --bg-color: #{$bg-color};
+  --bg-gray: #{$bg-gray};
+  
+  --text-main: #{$text-main};
+  --text-secondary: #{$text-secondary};
+  
+  --spacing-xs: #{$spacing-xs};
+  --spacing-sm: #{$spacing-sm};
+  --spacing-md: #{$spacing-md};
+  --spacing-lg: #{$spacing-lg};
+  
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+}

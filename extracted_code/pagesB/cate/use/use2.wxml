@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="header">
+    <text class="header__title">常见问题解答</text>
+  </view>
+  
+  <view class="faq-list">
+    <view wx:for="{{faqList}}" wx:key="index" class="faq-item" bindtap="toggleFaq" data-index="{{index}}">
+      <view class="faq-item__question">
+        <text>{{item.question}}</text>
+        <text class="faq-item__arrow">{{item.expanded ? '∧' : '∨'}}</text>
+      </view>
+      <view class="faq-item__answer" wx:if="{{item.expanded}}">
+        <text>{{item.answer}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="tips-card">
+    <text class="tips-card__title">需要更多帮助？</text>
+    <text class="tips-card__text">您可以通过以下方式获取帮助：</text>
+    <text class="tips-card__text">1. 进入"问答"页面咨询AI助手</text>
+    <text class="tips-card__text">2. 进入"我的"页面提交意见反馈</text>
+    <text class="tips-card__text">3. 拨打客服热线：400-123-4567</text>
+  </view>
+  
+  <view class="start-btn" bindtap="startUse">
+    <text>我知道了</text>
+  </view>
+</view>

@@ -1,0 +1,155 @@
+<!-- 家人协助页面 -->
+<view class="page">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header__title">👨‍👩‍👧 家人协助</text>
+    <text class="header__subtitle">一键联系家人，远程守护健康</text>
+  </view>
+
+  <!-- SOS紧急求助 - 最突出 -->
+  <view class="sos-section">
+    <view class="sos-btn" bindtap="handleSOS">
+      <view class="sos-btn__icon">🆘</view>
+      <view class="sos-btn__text">
+        <text class="sos-btn__title">紧急求助</text>
+        <text class="sos-btn__desc">一键呼叫所有家人</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速联系家人 -->
+  <view class="section">
+    <view class="section__header">
+      <text class="section__title">📞 快速联系</text>
+      <view class="section__action" bindtap="manageFamily">
+        <text>管理</text>
+      </view>
+    </view>
+    <view class="family-list">
+      <view wx:for="{{familyList}}" wx:key="id" class="family-card" bindtap="callFamily" data-index="{{index}}">
+        <view class="family-card__avatar" style="background: {{item.color}}">
+          <text>{{item.avatar}}</text>
+        </view>
+        <view class="family-card__info">
+          <text class="family-card__name">{{item.name}}</text>
+          <text class="family-card__relation">{{item.relation}}</text>
+        </view>
+        <view class="family-card__action">
+          <text class="family-card__icon">📱</text>
+          <text class="family-card__call">呼叫</text>
+        </view>
+      </view>
+      <view class="family-card family-card--add" bindtap="addFamily">
+        <view class="family-card__avatar family-card__avatar--add">
+          <text>➕</text>
+        </view>
+        <view class="family-card__info">
+          <text class="family-card__name">添加家人</text>
+          <text class="family-card__relation">绑定子女账号</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 远程协助功能 -->
+  <view class="section">
+    <view class="section__header">
+      <text class="section__title">🖥️ 远程协助</text>
+    </view>
+    <view class="assist-grid">
+      <view class="assist-item" bindtap="requestScreenHelp">
+        <view class="assist-item__icon">📲</view>
+        <text class="assist-item__name">屏幕共享</text>
+        <text class="assist-item__desc">让子女帮您操作</text>
+      </view>
+      <view class="assist-item assist-item--highlight" bindtap="goToDetect">
+        <view class="assist-item__icon">🛡️</view>
+        <text class="assist-item__name">智能检测</text>
+        <text class="assist-item__desc">跌倒检测自动求助</text>
+        <view class="assist-item__badge" wx:if="{{fallDetection.enabled}}">运行中</view>
+      </view>
+      <view class="assist-item" bindtap="sendLocation">
+        <view class="assist-item__icon">📍</view>
+        <text class="assist-item__name">发送位置</text>
+        <text class="assist-item__desc">让家人知道我在哪</text>
+      </view>
+      <view class="assist-item" bindtap="requestHealthReport">
+        <view class="assist-item__icon">📊</view>
+        <text class="assist-item__name">健康报告</text>
+        <text class="assist-item__desc">同步健康数据给家人</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康提醒设置 -->
+  <view class="section">
+    <view class="section__header">
+      <text class="section__title">⏰ 家人提醒</text>
+    </view>
+    <view class="reminder-list">
+      <view class="reminder-item">
+        <view class="reminder-item__icon">💊</view>
+        <view class="reminder-item__content">
+          <text class="reminder-item__title">用药提醒同步</text>
+          <text class="reminder-item__desc">家人可收到我的用药提醒</text>
+        </view>
+        <switch class="reminder-item__switch" checked="{{reminderSettings.medicine}}" bindchange="toggleReminder" data-type="medicine" color="#1890FF"/>
+      </view>
+      <view class="reminder-item">
+        <view class="reminder-item__icon">🏥</view>
+        <view class="reminder-item__content">
+          <text class="reminder-item__title">就诊提醒</text>
+          <text class="reminder-item__desc">预约就诊时通知家人</text>
+        </view>
+        <switch class="reminder-item__switch" checked="{{reminderSettings.appointment}}" bindchange="toggleReminder" data-type="appointment" color="#1890FF"/>
+      </view>
+      <view class="reminder-item">
+        <view class="reminder-item__icon">⚠️</view>
+        <view class="reminder-item__content">
+          <text class="reminder-item__title">异常数据提醒</text>
+          <text class="reminder-item__desc">健康数据异常时通知家人</text>
+        </view>
+        <switch class="reminder-item__switch" checked="{{reminderSettings.abnormal}}" bindchange="toggleReminder" data-type="abnormal" color="#1890FF"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 协助记录 -->
+  <view class="section" wx:if="{{helpHistory.length > 0}}">
+    <view class="section__header">
+      <text class="section__title">📋 最近协助</text>
+    </view>
+    <view class="history-list">
+      <view wx:for="{{helpHistory}}" wx:key="id" class="history-item">
+        <view class="history-item__icon">{{item.icon}}</view>
+        <view class="history-item__content">
+          <text class="history-item__title">{{item.title}}</text>
+          <text class="history-item__time">{{item.time}}</text>
+        </view>
+        <text class="history-item__status {{item.status === '已完成' ? 'history-item__status--success' : ''}}">{{item.status}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 温馨提示 -->
+  <view class="tips">
+    <view class="tips__header">
+      <text class="tips__icon">💡</text>
+      <text class="tips__title">使用小贴士</text>
+    </view>
+    <view class="tips__list">
+      <view class="tips__item">
+        <text class="tips__num">1</text>
+        <text class="tips__text">紧急情况下，点击"紧急求助"会同时通知所有绑定的家人</text>
+      </view>
+      <view class="tips__item">
+        <text class="tips__num">2</text>
+        <text class="tips__text">屏幕共享时，子女可以远程指导您操作手机</text>
+      </view>
+      <view class="tips__item">
+        <text class="tips__num">3</text>
+        <text class="tips__text">开启健康提醒后，家人可以及时了解您的健康状况</text>
+      </view>
+    </view>
+  </view>
+</view>

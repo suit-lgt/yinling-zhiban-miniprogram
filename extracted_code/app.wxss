@@ -1,0 +1,28 @@
+page {
+  background-color: #F5F5F5;
+  font-size: 18px;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.btn-primary {
+  background-color: #3792ED;
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.btn-danger {
+  background-color: #E74C3C;
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 18px;
+  text-align: center;
+}

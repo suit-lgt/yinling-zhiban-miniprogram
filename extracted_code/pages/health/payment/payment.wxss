@@ -1,0 +1,128 @@
+.page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding: 32rpx;
+  padding-bottom: 160rpx;
+}
+
+.header {
+  margin-bottom: 48rpx;
+}
+
+.header__title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.payment-types {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 48rpx;
+}
+
+.payment-type {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx 0;
+}
+
+.payment-type__icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.payment-type__name {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.form {
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+}
+
+.form__title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 32rpx;
+}
+
+.form-group {
+  margin-bottom: 32rpx;
+}
+
+.form__label {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.form-input {
+  width: 100%;
+  height: 96rpx;
+  padding: 0 24rpx;
+  background-color: #F5F5F5;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  box-sizing: border-box;
+}
+
+.amount-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 48rpx;
+}
+
+.amount-item {
+  width: 25%;
+  padding: 16rpx;
+  box-sizing: border-box;
+}
+
+.amount-item text {
+  display: block;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  background-color: #F5F5F5;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  color: #333333;
+}
+
+.amount-item--selected text {
+  background-color: rgba(55, 146, 237, 0.1);
+  color: #3792ED;
+  border: 2rpx solid #3792ED;
+}
+
+.amount-item--input input {
+  height: 96rpx;
+  padding: 0 16rpx;
+  background-color: #F5F5F5;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  text-align: center;
+}
+
+.pay-btn {
+  height: 96rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #3792ED;
+  border-radius: 48rpx;
+}
+
+.pay-btn text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}

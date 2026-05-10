@@ -1,0 +1,409 @@
+<view class="page">
+  <!-- 页面标题 -->
+  <view class="header" wx:if="{{!selectedHospital}}">
+    <view class="header__main">
+      <view class="header__content">
+        <text class="header__title">🏥 医院挂号</text>
+        <text class="header__desc">选择医院，在线预约挂号</text>
+      </view>
+      <view class="header__actions">
+        <view class="header__action-btn {{showMap ? 'header__action-btn--active' : ''}}" bindtap="toggleMapView">
+          <text>{{showMap ? '📋 列表' : '🗺️ 地图'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar" wx:if="{{!selectedHospital}}">
+    <view class="search-bar__wrap">
+      <text class="search-bar__icon">🔍</text>
+      <input 
+        class="search-bar__input" 
+        value="{{keyword}}" 
+        placeholder="搜索医院名称或地址..." 
+        placeholder-class="search-bar__placeholder"
+        bindconfirm="searchHospital" 
+        bindinput="onKeywordInput" 
+      />
+    </view>
+    <view class="search-bar__btn" bindtap="searchHospital">搜索</view>
+  </view>
+
+  <!-- 我的预约入口 -->
+  <view class="my-appointment-entry" wx:if="{{!selectedHospital && myAppointments.length > 0 && !showMap}}" bindtap="viewMyAppointments">
+    <view class="my-appointment-entry__icon">📋</view>
+    <view class="my-appointment-entry__content">
+      <text class="my-appointment-entry__title">我的预约</text>
+      <text class="my-appointment-entry__desc">您有 {{myAppointments.length}} 个待就诊预约</text>
+    </view>
+    <view class="my-appointment-entry__arrow">›</view>
+  </view>
+
+  <!-- 地图视图 -->
+  <view class="map-container" wx:if="{{!selectedHospital && showMap}}">
+    <map 
+      class="hospital-map"
+      latitude="{{currentLocation.latitude}}"
+      longitude="{{currentLocation.longitude}}"
+      scale="13"
+      markers="{{mapMarkers}}"
+      show-location
+      show-compass
+      enable-zoom
+      enable-scroll
+      enable-rotate
+      bindmarkertap="onMarkerTap"
+    ></map>
+    <view class="map-legend">
+      <view class="map-legend__item">
+        <view class="map-legend__dot map-legend__dot--hospital"></view>
+        <text>附近医院</text>
+      </view>
+      <view class="map-legend__item">
+        <view class="map-legend__dot map-legend__dot--location"></view>
+        <text>我的位置</text>
+      </view>
+    </view>
+    <view class="map-actions">
+      <view class="map-action-btn map-action-btn--primary" bindtap="locateCurrentPosition">
+        <text>📍 定位</text>
+      </view>
+      <view class="map-action-btn" bindtap="toggleMapView">
+        <text>📋 列表</text>
+      </view>
+    </view>
+    <view class="map-hospital-list">
+      <view class="map-hospital-list__title">附近医院（按距离排序）</view>
+      <scroll-view scroll-x class="map-hospital-scroll">
+        <view 
+          wx:for="{{filteredHospitals}}" 
+          wx:key="id" 
+          class="map-hospital-card"
+          bindtap="selectHospital" 
+          data-id="{{item.id}}"
+        >
+          <view class="map-hospital-card__icon">{{item.icon}}</view>
+          <view class="map-hospital-card__info">
+            <text class="map-hospital-card__name">{{item.name}}</text>
+            <text class="map-hospital-card__level">{{item.level}}</text>
+            <text class="map-hospital-card__distance">📍 {{item.distance}}</text>
+          </view>
+          <view class="map-hospital-card__btn">预约</view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 医院列表 -->
+  <view class="hospital-list" wx:if="{{!selectedHospital && !showMap}}">
+    <view class="section-title">
+      <text>附近医院</text>
+      <text class="section-title__count">共 {{filteredHospitals.length}} 家</text>
+    </view>
+    
+    <view 
+      wx:for="{{filteredHospitals}}" 
+      wx:key="id" 
+      class="hospital-item" 
+      bindtap="selectHospital" 
+      data-id="{{item.id}}"
+    >
+      <view class="hospital-item__icon">{{item.icon}}</view>
+      <view class="hospital-item__info">
+        <view class="hospital-item__header">
+          <text class="hospital-item__name">{{item.name}}</text>
+          <view class="hospital-item__level">{{item.level}}</view>
+        </view>
+        <text class="hospital-item__address">{{item.address}}</text>
+        <view class="hospital-item__meta">
+          <text class="hospital-item__distance">📍 {{item.distance}}</text>
+          <text class="hospital-item__depts">{{item.departments.length}}个科室</text>
+        </view>
+      </view>
+      <view class="hospital-item__action">
+        <text class="hospital-item__btn">预约</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 医院详情 - 科室列表 -->
+  <view class="hospital-detail" wx:if="{{selectedHospital && !showDoctors}}">
+    <view class="detail-header">
+      <view class="detail-header__back" bindtap="backToHospitals">‹ 返回</view>
+      <text class="detail-header__title">选择科室</text>
+    </view>
+    
+    <view class="hospital-info-card">
+      <view class="hospital-info-card__icon">{{selectedHospital.icon}}</view>
+      <view class="hospital-info-card__content">
+        <text class="hospital-info-card__name">{{selectedHospital.name}}</text>
+        <view class="hospital-info-card__level">{{selectedHospital.level}}</view>
+        <text class="hospital-info-card__address">{{selectedHospital.address}}</text>
+        <view class="hospital-info-card__actions">
+          <view class="hospital-info-card__action" bindtap="navigateToHospital">
+            <text>🧭 导航</text>
+          </view>
+          <view class="hospital-info-card__action" bindtap="callHospital">
+            <text>📞 咨询</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="section-title">
+      <text>选择科室</text>
+    </view>
+    
+    <view class="department-grid">
+      <view 
+        wx:for="{{selectedHospital.departments}}" 
+        wx:key="id" 
+        class="department-item"
+        bindtap="selectDepartment"
+        data-id="{{item.id}}"
+      >
+        <text class="department-item__name">{{item.name}}</text>
+        <text class="department-item__count">{{item.doctors}}位医生</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 医生列表 -->
+  <view class="doctor-list" wx:if="{{showDoctors}}">
+    <view class="detail-header">
+      <view class="detail-header__back" bindtap="backToDepartments">‹ 返回</view>
+      <text class="detail-header__title">{{selectedDepartment.name}}</text>
+    </view>
+    
+    <view class="department-info">
+      <text class="department-info__hospital">{{selectedHospital.name}}</text>
+      <text class="department-info__name">{{selectedDepartment.name}} · {{selectedDepartment.doctors}}位医生</text>
+    </view>
+    
+    <view class="section-title">
+      <text>选择医生</text>
+    </view>
+    
+    <view 
+      wx:for="{{doctors}}" 
+      wx:key="id" 
+      class="doctor-item {{!item.available ? 'doctor-item--unavailable' : ''}}"
+      bindtap="selectDoctor"
+      data-id="{{item.id}}"
+    >
+      <view class="doctor-avatar">👨‍⚕️</view>
+      <view class="doctor-info">
+        <view class="doctor-header">
+          <text class="doctor-name">{{item.name}}</text>
+          <text class="doctor-title">{{item.title}}</text>
+          <view class="doctor-status {{item.available ? 'doctor-status--available' : 'doctor-status--full'}}">
+            {{item.available ? '可预约' : '已满'}}
+          </view>
+        </view>
+        <text class="doctor-specialty">擅长：{{item.specialty}}</text>
+        <view class="doctor-schedule">
+          <view class="doctor-schedule__item">
+            <text class="doctor-schedule__label">上午</text>
+            <text class="doctor-schedule__count {{item.morning === 0 ? 'doctor-schedule__count--none' : ''}}">余{{item.morning}}</text>
+          </view>
+          <view class="doctor-schedule__item">
+            <text class="doctor-schedule__label">下午</text>
+            <text class="doctor-schedule__count {{item.afternoon === 0 ? 'doctor-schedule__count--none' : ''}}">余{{item.afternoon}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="doctor-action">
+        <text class="doctor-btn {{item.available ? '' : 'doctor-btn--disabled'}}">预约</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预约弹窗 -->
+  <view class="booking-modal" wx:if="{{showBooking}}">
+    <view class="booking-modal__mask" bindtap="closeBooking"></view>
+    <view class="booking-modal__content">
+      <view class="booking-modal__header">
+        <text class="booking-modal__title">预约挂号</text>
+        <view class="booking-modal__close" bindtap="closeBooking">✕</view>
+      </view>
+      
+      <view class="booking-info">
+        <view class="booking-info__item">
+          <text class="booking-info__label">医院</text>
+          <text class="booking-info__value">{{selectedHospital.name}}</text>
+        </view>
+        <view class="booking-info__item">
+          <text class="booking-info__label">科室</text>
+          <text class="booking-info__value">{{selectedDepartment.name}}</text>
+        </view>
+      </view>
+      
+      <view class="booking-section">
+        <text class="booking-section__title">选择日期</text>
+        <scroll-view class="date-list" scroll-x>
+          <view 
+            wx:for="{{availableDates}}" 
+            wx:key="fullDate"
+            class="date-item {{selectedDate === item.fullDate ? 'date-item--selected' : ''}} {{item.isToday ? 'date-item--today' : ''}}"
+            bindtap="selectDate"
+            data-date="{{item.fullDate}}"
+          >
+            <text class="date-item__week">{{item.weekDay}}</text>
+            <text class="date-item__date">{{item.date}}</text>
+          </view>
+        </scroll-view>
+      </view>
+      
+      <view class="booking-section">
+        <text class="booking-section__title">选择时间</text>
+        <view class="time-grid">
+          <view 
+            wx:for="{{timeSlots}}" 
+            wx:key="time"
+            class="time-item {{selectedTime === item.time ? 'time-item--selected' : ''}} {{!item.available ? 'time-item--disabled' : ''}}"
+            bindtap="selectTime"
+            data-time="{{item.time}}"
+            data-available="{{item.available}}"
+          >
+            <text>{{item.time}}</text>
+            <text class="time-item__status">{{item.available ? '可约' : '已满'}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="booking-section">
+        <text class="booking-section__title">就诊人信息</text>
+        <view class="form-item">
+          <text class="form-item__label">姓名</text>
+          <input 
+            class="form-item__input" 
+            placeholder="请输入患者姓名"
+            value="{{patientName}}"
+            bindinput="onNameInput"
+          />
+        </view>
+        <view class="form-item">
+          <text class="form-item__label">电话</text>
+          <input 
+            class="form-item__input" 
+            placeholder="请输入联系电话"
+            type="number"
+            value="{{patientPhone}}"
+            bindinput="onPhoneInput"
+          />
+        </view>
+      </view>
+      
+      <view class="booking-modal__footer">
+        <view class="booking-btn" bindtap="confirmBooking">确认预约</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 温馨提示 -->
+  <view class="tips" wx:if="{{!selectedHospital}}">
+    <view class="tips__header">
+      <text class="tips__icon">💡</text>
+      <text class="tips__title">温馨提示</text>
+    </view>
+    <view class="tips__list">
+      <view class="tips__item">
+        <text class="tips__num">1</text>
+        <text class="tips__text">请提前准备好医保卡或身份证</text>
+      </view>
+      <view class="tips__item">
+        <text class="tips__num">2</text>
+        <text class="tips__text">部分热门科室需提前1-3天预约</text>
+      </view>
+      <view class="tips__item">
+        <text class="tips__num">3</text>
+        <text class="tips__text">就诊当天请提前30分钟到院取号</text>
+      </view>
+      <view class="tips__item">
+        <text class="tips__num">4</text>
+        <text class="tips__text">如需取消预约，请提前2小时操作</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预约成功详情页面 -->
+  <view class="booking-success-page" wx:if="{{showBookingSuccess && currentAppointment}}">
+    <view class="booking-success__header">
+      <view class="booking-success__icon">✅</view>
+      <text class="booking-success__title">预约成功</text>
+      <text class="booking-success__subtitle">请准时前往医院就诊</text>
+    </view>
+    
+    <view class="booking-success__card">
+      <view class="booking-success__queue">
+        <text class="booking-success__queue-label">排队号码</text>
+        <text class="booking-success__queue-number">{{currentAppointment.queueNumber}}</text>
+        <text class="booking-success__queue-hint">就诊时请出示此号码</text>
+      </view>
+      
+      <view class="booking-success__divider"></view>
+      
+      <view class="booking-success__info">
+        <view class="booking-success__info-item">
+          <text class="booking-success__info-label">就诊医院</text>
+          <text class="booking-success__info-value">{{currentAppointment.hospital.name}}</text>
+        </view>
+        <view class="booking-success__info-item">
+          <text class="booking-success__info-label">就诊科室</text>
+          <text class="booking-success__info-value">{{currentAppointment.department.name}}</text>
+        </view>
+        <view class="booking-success__info-item">
+          <text class="booking-success__info-label">预约时间</text>
+          <text class="booking-success__info-value">{{currentAppointment.date}} {{currentAppointment.time}}</text>
+        </view>
+        <view class="booking-success__info-item">
+          <text class="booking-success__info-label">患者姓名</text>
+          <text class="booking-success__info-value">{{currentAppointment.patientName}}</text>
+        </view>
+        <view class="booking-success__info-item">
+          <text class="booking-success__info-label">联系电话</text>
+          <text class="booking-success__info-value">{{currentAppointment.patientPhone}}</text>
+        </view>
+        <view class="booking-success__info-item">
+          <text class="booking-success__info-label">医院地址</text>
+          <text class="booking-success__info-value">{{currentAppointment.hospital.address}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="booking-success__notice">
+      <view class="booking-success__notice-title">📋 就诊须知</view>
+      <view class="booking-success__notice-list">
+        <view class="booking-success__notice-item">
+          <text class="booking-success__notice-dot"></text>
+          <text>请提前30分钟到达医院取号</text>
+        </view>
+        <view class="booking-success__notice-item">
+          <text class="booking-success__notice-dot"></text>
+          <text>携带身份证、医保卡等有效证件</text>
+        </view>
+        <view class="booking-success__notice-item">
+          <text class="booking-success__notice-dot"></text>
+          <text>如需取消，请提前2小时操作</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="booking-success__actions">
+      <view class="booking-success__btn booking-success__btn--primary" bindtap="navigateToAppointmentHospital">
+        <text>🧭 导航到医院</text>
+      </view>
+      <view class="booking-success__btn booking-success__btn--secondary" bindtap="shareAppointment">
+        <text>📤 分享预约</text>
+      </view>
+      <view class="booking-success__btn booking-success__btn--outline" bindtap="viewAppointmentFromSuccess">
+        <text>📋 查看我的预约</text>
+      </view>
+    </view>
+    
+    <view class="booking-success__close" bindtap="closeBookingSuccess">
+      <text>返回首页</text>
+    </view>
+  </view>
+</view>

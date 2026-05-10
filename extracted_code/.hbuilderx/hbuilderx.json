@@ -1,0 +1,9 @@
+{
+  "project": {
+    "sourceDir": "src"
+  },
+  "uni-app": {
+    "sourceDir": "src",
+    "minVersion": "3.8.0"
+  }
+}

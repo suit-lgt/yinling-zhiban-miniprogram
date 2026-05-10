@@ -1,0 +1,299 @@
+/* 智能检测页面样式 */
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F0F5FF 0%, #F5F5F5 100%);
+  padding: 32rpx;
+  padding-bottom: 160rpx;
+}
+
+/* 检测状态 */
+.detect-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 0;
+}
+
+.detect-status__ring {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFF1F0 0%, #FFCCC7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+  animation: pulse 2s infinite;
+}
+
+.detect-status--active .detect-status__ring {
+  background: linear-gradient(135deg, #E6F7FF 0%, #BAE7FF 100%);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.detect-status__icon {
+  font-size: 80rpx;
+}
+
+.detect-status__title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #CF1322;
+  margin-bottom: 16rpx;
+}
+
+.detect-status--active .detect-status__title {
+  color: #1890FF;
+}
+
+.detect-status__desc {
+  font-size: 28rpx;
+  color: #999999;
+  text-align: center;
+}
+
+/* 警报区域 */
+.detect-alert {
+  background: linear-gradient(135deg, #FF4D4F 0%, #CF1322 100%);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.detect-alert__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.detect-alert__title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.detect-alert__countdown {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.detect-alert__actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.detect-alert__btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  border: none;
+}
+
+.detect-alert__btn--cancel {
+  background: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+
+.detect-alert__btn--confirm {
+  background: #FFFFFF;
+  color: #CF1322;
+}
+
+/* 传感器数据 */
+.detect-sensors {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.detect-sensors__title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 24rpx;
+}
+
+.detect-sensors__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+
+.sensor-item {
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  padding: 20rpx 12rpx;
+  text-align: center;
+}
+
+.sensor-item--highlight {
+  background: linear-gradient(135deg, #E6F7FF 0%, #BAE7FF 100%);
+}
+
+.sensor-item__label {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.sensor-item__value {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.sensor-item--highlight .sensor-item__value {
+  color: #1890FF;
+}
+
+/* 检测开关 */
+.detect-switch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.detect-switch__title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 8rpx;
+}
+
+.detect-switch__desc {
+  display: block;
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.detect-switch__control {
+  transform: scale(0.9);
+}
+
+/* 灵敏度设置 */
+.detect-sensitivity {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.detect-sensitivity__label {
+  font-size: 32rpx;
+  color: #1A1A2E;
+}
+
+.detect-sensitivity__options {
+  display: flex;
+  gap: 16rpx;
+}
+
+.sensitivity-option {
+  padding: 16rpx 32rpx;
+  background: #F5F5F5;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  color: #666666;
+  transition: all 0.2s ease;
+}
+
+.sensitivity-option--active {
+  background: #1890FF;
+  color: #FFFFFF;
+}
+
+/* 统计 */
+.detect-stats {
+  display: flex;
+  justify-content: space-around;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.detect-stat {
+  text-align: center;
+}
+
+.detect-stat__value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #CF1322;
+  margin-bottom: 8rpx;
+}
+
+.detect-stat__label {
+  display: block;
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 功能说明 */
+.detect-info {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.detect-info__title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 20rpx;
+}
+
+.detect-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.detect-info__item {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+}
+
+/* SOS按钮 */
+.detect-sos-btn {
+  width: 100%;
+  height: 100rpx;
+  line-height: 100rpx;
+  background: linear-gradient(135deg, #FF4D4F 0%, #CF1322 100%);
+  color: #FFFFFF;
+  font-size: 36rpx;
+  font-weight: 700;
+  border-radius: 50rpx;
+  border: none;
+  margin-top: 16rpx;
+}

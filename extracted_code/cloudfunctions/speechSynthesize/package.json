@@ -1,0 +1,10 @@
+{
+  "name": "speechSynthesize",
+  "version": "1.0.0",
+  "description": "科大讯飞语音合成云函数",
+  "main": "index.js",
+  "dependencies": {
+    "ws": "^8.14.2",
+    "wx-server-sdk": "latest"
+  }
+}

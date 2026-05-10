@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="header">
+    <text class="header__back" bindtap="cancel">返回</text>
+    <text class="header__title">添加事务</text>
+    <text class="header__placeholder"></text>
+  </view>
+
+  <view class="content">
+    <view class="datetime-section">
+      <view class="datetime-row">
+        <picker mode="date" value="{{memo.reminder_date}}" bindchange="changeDate">
+          <view class="datetime-picker">
+            <text class="datetime-icon">📅</text>
+            <text class="datetime-value">{{displayDate}}</text>
+            <text class="datetime-arrow">▼</text>
+          </view>
+        </picker>
+        <picker mode="time" value="{{memo.reminder_time}}" bindchange="changeTime">
+          <view class="datetime-picker">
+            <text class="datetime-icon">⏰</text>
+            <text class="datetime-value">{{memo.reminder_time || '选择时间'}}</text>
+            <text class="datetime-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="template-section">
+      <view class="template-header">
+        <text class="template-title">常用事项</text>
+        <text class="template-hint">点击直接添加</text>
+      </view>
+      
+      <view class="template-grid">
+        <view wx:for="{{templates}}" wx:key="title" class="template-item {{memo.title === item.title ? 'template-item--selected' : ''}}" bindtap="selectTemplate" data-title="{{item.title}}" data-time="{{item.time}}">
+          <text class="template-item__icon">{{item.icon}}</text>
+          <text class="template-item__text">{{item.title}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="manual-section">
+      <view class="manual-header">或自定义输入</view>
+      <input class="manual-input" value="{{memo.title}}" placeholder="点击输入事务标题" maxlength="50" bindinput="onTitleInput" />
+    </view>
+
+    <view class="actions">
+      <view class="actions__btn actions__btn--cancel" bindtap="cancel">
+        <text>取消</text>
+      </view>
+      <view class="actions__btn actions__btn--save" bindtap="save">
+        <text>保存</text>
+      </view>
+    </view>
+  </view>
+</view>

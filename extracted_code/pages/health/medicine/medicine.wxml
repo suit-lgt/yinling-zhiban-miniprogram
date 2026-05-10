@@ -1,0 +1,88 @@
+<view class="page">
+  <!-- 顶部统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-item">
+      <text class="stats-item__number">{{todayTotal}}</text>
+      <text class="stats-item__label">今日用药</text>
+    </view>
+    <view class="stats-item stats-item--taken">
+      <text class="stats-item__number">{{takenCount}}</text>
+      <text class="stats-item__label">已服用</text>
+    </view>
+    <view class="stats-item stats-item--pending">
+      <text class="stats-item__number">{{pendingCount}}</text>
+      <text class="stats-item__label">待服用</text>
+    </view>
+  </view>
+
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="header__title">💊 用药提醒</text>
+    <text class="header__desc">设置服药时间，准时提醒您服药</text>
+  </view>
+
+  <!-- 用药列表 -->
+  <view class="medicine-list" wx:if="{{medicineList.length > 0}}">
+    <view 
+      wx:for="{{medicineList}}" 
+      wx:key="id" 
+      class="medicine-item {{item.taken ? 'medicine-item--taken' : ''}} {{item.isNext ? 'medicine-item--next' : ''}}"
+      bindtap="showMedicineDetail"
+      data-id="{{item.id}}"
+    >
+      <!-- 药品图标 -->
+      <view class="medicine-item__icon medicine-item__icon--{{item.type}}">
+        <text class="medicine-item__icon-text">{{item.icon}}</text>
+      </view>
+      
+      <!-- 药品信息 -->
+      <view class="medicine-item__info">
+        <view class="medicine-item__name-row">
+          <text class="medicine-item__name">{{item.name}}</text>
+          <text class="medicine-item__name-en" wx:if="{{item.nameEn}}">{{item.nameEn}}</text>
+        </view>
+        <view class="medicine-item__meta">
+          <text class="medicine-item__dose">{{item.dose}}</text>
+          <text class="medicine-item__frequency" wx:if="{{item.frequency}}">· {{item.frequency}}</text>
+        </view>
+        <view class="medicine-item__status" wx:if="{{item.statusText}}">
+          <text class="medicine-item__status-text {{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <!-- 时间和开关 -->
+      <view class="medicine-item__action">
+        <view class="medicine-item__time">
+          <text class="medicine-item__time-icon">⏰</text>
+          <text class="medicine-item__time-text">{{item.time}}</text>
+        </view>
+        <switch 
+          class="medicine-switch {{item.enabled ? 'medicine-switch--on' : ''}}"
+          checked="{{item.enabled}}" 
+          bindchange="toggleMedicine" 
+          data-id="{{item.id}}" 
+          color="#4CAF50"
+          disabled="{{item.taken}}"
+        />
+      </view>
+      
+      <!-- 已服用标记 -->
+      <view class="medicine-item__check" wx:if="{{item.taken}}">
+        <text class="medicine-item__check-icon">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:else>
+    <view class="empty__icon">💊</view>
+    <text class="empty__text">暂无用药提醒</text>
+    <text class="empty__desc">点击下方按钮添加您的用药计划</text>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" bindtap="addMedicine">
+    <text class="add-btn__icon">+</text>
+    <text class="add-btn__text">添加用药</text>
+  </view>
+</view>

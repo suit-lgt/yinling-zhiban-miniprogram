@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="header">
+    <text class="header__title">生活缴费</text>
+  </view>
+
+  <view class="payment-types">
+    <view wx:for="{{paymentTypes}}" wx:key="id" class="payment-type" bindtap="selectType" data-id="{{item.id}}">
+      <text class="payment-type__icon">{{item.icon}}</text>
+      <text class="payment-type__name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="form" wx:if="{{selectedType}}">
+    <view class="form__title">{{selectedType.name}}缴费</view>
+    
+    <view class="form-group">
+      <text class="form__label">{{selectedType.name}}户号</text>
+      <input class="form-input" value="{{form.account}}" placeholder="请输入户号" bindinput="onAccountInput" />
+    </view>
+    
+    <view class="form__label">缴费金额</view>
+    <view class="amount-list">
+      <view wx:for="{{amounts}}" wx:key="*this" class="amount-item {{selectedAmount === item ? 'amount-item--selected' : ''}}" bindtap="selectAmount" data-amount="{{item}}">
+        <text>¥{{item}}</text>
+      </view>
+      <view class="amount-item amount-item--input">
+        <input value="{{customAmount}}" type="number" placeholder="其他" bindinput="onCustomAmountInput" bindfocus="onCustomAmountFocus" />
+      </view>
+    </view>
+
+    <view class="pay-btn" bindtap="payNow">
+      <text>立即缴费</text>
+    </view>
+  </view>
+</view>

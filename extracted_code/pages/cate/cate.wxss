@@ -1,0 +1,105 @@
+.page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding: 32rpx;
+  padding-bottom: 160rpx;
+}
+
+.header {
+  margin-bottom: 48rpx;
+}
+
+.header__title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 48rpx;
+}
+
+.category-item {
+  width: 48%;
+  margin-right: 4%;
+  margin-bottom: 24rpx;
+  padding: 48rpx 32rpx;
+  border-radius: 24rpx;
+}
+
+.category-item:nth-child(2n) {
+  margin-right: 0;
+}
+
+.category-item__icon {
+  display: block;
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.category-item__name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.section-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.app-list {
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+}
+
+.app-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 2rpx solid #E5E5E5;
+}
+
+.app-item:last-child {
+  border-bottom: none;
+}
+
+.app-item__icon {
+  width: 96rpx;
+  height: 96rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 24rpx;
+  font-size: 48rpx;
+  margin-right: 24rpx;
+}
+
+.app-item__info {
+  flex: 1;
+}
+
+.app-item__name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.app-item__desc {
+  display: block;
+  font-size: 28rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.app-item__arrow {
+  font-size: 32rpx;
+  color: #CCCCCC;
+}

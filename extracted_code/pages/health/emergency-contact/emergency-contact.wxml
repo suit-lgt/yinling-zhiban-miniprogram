@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="header">
+    <text class="header__title">紧急联系人</text>
+    <text class="header__subtitle">紧急情况下自动呼叫</text>
+  </view>
+
+  <view class="contact-list" wx:if="{{contacts.length > 0}}">
+    <view wx:for="{{contacts}}" wx:key="index" class="contact-item">
+      <view class="contact-item__avatar">
+        {{item.name.charAt(0)}}
+      </view>
+      <view class="contact-item__info">
+        <text class="contact-item__name">{{item.name}}</text>
+        <text class="contact-item__phone">{{item.phone}}</text>
+      </view>
+      <view class="contact-item__actions">
+        <text class="contact-item__call" bindtap="callContact" data-index="{{index}}">呼叫</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty__text">暂无紧急联系人</text>
+  </view>
+
+  <view class="sos-section">
+    <view class="sos-btn" bindtap="callEmergency">
+      <text class="sos-btn__icon">⚠️</text>
+      <text class="sos-btn__text">一键紧急呼叫</text>
+    </view>
+  </view>
+
+  <view class="add-btn" bindtap="addContact">
+    <text class="add-btn__icon">+</text>
+  </view>
+</view>

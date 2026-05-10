@@ -1,0 +1,1119 @@
+/* pages/index/index.wxss */
+.page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding-bottom: 100rpx;
+}
+
+/* 天气卡片 - 傍晚黄昏主题 */
+.weather-card {
+  margin: 24rpx;
+  border-radius: 32rpx;
+  padding: 40rpx 32rpx;
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 40rpx rgba(255, 140, 66, 0.35);
+  position: relative;
+  overflow: hidden;
+  /* 多层渐变营造黄昏天空感 */
+  background: 
+    /* 顶部暖阳光晕 */
+    radial-gradient(ellipse 80% 50% at 70% 10%, rgba(255, 200, 100, 0.5) 0%, transparent 60%),
+    /* 中部橙红渐变 */
+    radial-gradient(ellipse 100% 60% at 50% 40%, rgba(255, 107, 53, 0.4) 0%, transparent 70%),
+    /* 底部紫红暮色 */
+    radial-gradient(ellipse 120% 80% at 30% 100%, rgba(180, 80, 120, 0.3) 0%, transparent 60%),
+    /* 基础渐变 */
+    linear-gradient(165deg, 
+      #FF8C42 0%, 
+      #FF6B35 25%,
+      #E85D4E 50%,
+      #C44569 75%,
+      #8B4B8C 100%
+    );
+}
+
+/* 装饰性光点 - 模拟黄昏光晕 */
+.weather-card::before {
+  content: '';
+  position: absolute;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 220, 150, 0.4) 0%, transparent 70%);
+  top: -100rpx;
+  right: -80rpx;
+  pointer-events: none;
+}
+
+.weather-card::after {
+  content: '';
+  position: absolute;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 180, 100, 0.25) 0%, transparent 60%);
+  bottom: -60rpx;
+  left: -40rpx;
+  pointer-events: none;
+}
+
+/* ========== 不同时间段的主题背景 ========== */
+
+/* 早晨主题 (5-11点) - 清新晨光 */
+.theme-morning {
+  background: 
+    radial-gradient(ellipse 80% 50% at 30% 20%, rgba(255, 220, 150, 0.6) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 60% at 70% 50%, rgba(100, 200, 255, 0.3) 0%, transparent 70%),
+    linear-gradient(165deg, 
+      #64C8FF 0%, 
+      #87CEEB 20%,
+      #FFB347 50%,
+      #FF8C42 80%,
+      #FF6B35 100%
+    );
+  box-shadow: 0 12rpx 40rpx rgba(100, 200, 255, 0.35);
+}
+
+/* 正午主题 (11-15点) - 明亮蓝天 */
+.theme-noon {
+  background: 
+    radial-gradient(ellipse 60% 40% at 50% 10%, rgba(255, 255, 255, 0.5) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 80% 30%, rgba(100, 180, 255, 0.4) 0%, transparent 60%),
+    linear-gradient(165deg, 
+      #4A90E2 0%, 
+      #5BA3F5 30%,
+      #87CEEB 60%,
+      #B0E0E6 100%
+    );
+  box-shadow: 0 12rpx 40rpx rgba(74, 144, 226, 0.35);
+}
+
+/* 下午主题 (15-18点) - 温暖阳光 */
+.theme-afternoon {
+  background: 
+    radial-gradient(ellipse 70% 45% at 60% 15%, rgba(255, 200, 100, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 90% 55% at 40% 45%, rgba(255, 140, 66, 0.4) 0%, transparent 65%),
+    linear-gradient(165deg, 
+      #FFB347 0%, 
+      #FF8C42 25%,
+      #FF6B35 50%,
+      #E85D4E 75%,
+      #C44569 100%
+    );
+  box-shadow: 0 12rpx 40rpx rgba(255, 140, 66, 0.4);
+}
+
+/* 傍晚主题 (18-21点) - 黄昏暮色 */
+.theme-evening {
+  background: 
+    radial-gradient(ellipse 80% 50% at 70% 10%, rgba(255, 180, 100, 0.5) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 60% at 50% 40%, rgba(255, 107, 53, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 120% 80% at 30% 100%, rgba(180, 80, 120, 0.3) 0%, transparent 60%),
+    linear-gradient(165deg, 
+      #FF8C42 0%, 
+      #FF6B35 25%,
+      #E85D4E 50%,
+      #C44569 75%,
+      #8B4B8C 100%
+    );
+  box-shadow: 0 12rpx 40rpx rgba(255, 107, 53, 0.4);
+}
+
+/* 夜间主题 (21-5点) - 深邃星空 */
+.theme-night {
+  background: 
+    radial-gradient(ellipse 50% 30% at 80% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 20% 30%, rgba(100, 100, 200, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 70% 70%, rgba(80, 60, 150, 0.25) 0%, transparent 45%),
+    linear-gradient(165deg, 
+      #1a1a2e 0%, 
+      #16213e 25%,
+      #0f3460 50%,
+      #1a4b7a 75%,
+      #2d5a7b 100%
+    );
+  box-shadow: 0 12rpx 40rpx rgba(26, 26, 46, 0.5);
+}
+
+/* 雨天主题 - 灰蓝阴郁 */
+.theme-rainy {
+  background: 
+    radial-gradient(ellipse 100% 70% at 50% 30%, rgba(150, 170, 200, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 50% at 30% 60%, rgba(100, 120, 160, 0.3) 0%, transparent 60%),
+    linear-gradient(165deg, 
+      #5a6c7d 0%, 
+      #4a5568 25%,
+      #3d4852 50%,
+      #2d3748 75%,
+      #1a202c 100%
+    );
+  box-shadow: 0 12rpx 40rpx rgba(90, 108, 125, 0.4);
+}
+
+/* 雪天主题 - 清冷冰蓝 */
+.theme-snowy {
+  background: 
+    radial-gradient(ellipse 60% 40% at 40% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 70% 50%, rgba(200, 220, 255, 0.35) 0%, transparent 65%),
+    linear-gradient(165deg, 
+      #E0F2FE 0%, 
+      #BAE6FD 20%,
+      #7DD3FC 40%,
+      #38BDF8 60%,
+      #0EA5E9 80%,
+      #0284C7 100%
+    );
+  box-shadow: 0 12rpx 40rpx rgba(125, 211, 252, 0.35);
+}
+
+/* 默认主题 */
+.theme-default {
+  background: 
+    radial-gradient(ellipse 80% 50% at 70% 10%, rgba(255, 200, 100, 0.5) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 60% at 50% 40%, rgba(255, 107, 53, 0.4) 0%, transparent 70%),
+    linear-gradient(165deg, 
+      #FF8C42 0%, 
+      #FF6B35 50%,
+      #E85D4E 100%
+    );
+  box-shadow: 0 12rpx 40rpx rgba(255, 107, 53, 0.35);
+}
+
+.weather-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.weather-left {
+  flex: 1;
+}
+
+.weather-greeting {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.weather-date {
+  display: block;
+  font-size: 28rpx;
+  opacity: 0.9;
+  margin-bottom: 24rpx;
+}
+
+.weather-location {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 12rpx 24rpx;
+  border-radius: 32rpx;
+  width: fit-content;
+}
+
+.location-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.location-text {
+  font-size: 24rpx;
+}
+
+.weather-right {
+  text-align: right;
+}
+
+.weather-icon-temp {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 8rpx;
+}
+
+.weather-icon {
+  font-size: 64rpx;
+  margin-right: 16rpx;
+}
+
+.weather-temp {
+  font-size: 96rpx;
+  font-weight: 200;
+  line-height: 1;
+}
+
+.weather-text {
+  display: block;
+  font-size: 32rpx;
+  margin-bottom: 8rpx;
+}
+
+.weather-range {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.weather-advice {
+  display: flex;
+  align-items: center;
+  margin-top: 32rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.advice-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.advice-text {
+  font-size: 28rpx;
+  opacity: 0.95;
+}
+
+/* 逐时天气预报 */
+.hourly-section {
+  background-color: #FFFFFF;
+  margin: 0 24rpx 24rpx;
+  border-radius: 24rpx;
+  padding: 32rpx;
+}
+
+.hourly-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.hourly-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.hourly-update {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.hourly-scroll {
+  white-space: nowrap;
+}
+
+.hourly-list {
+  display: flex;
+}
+
+.hourly-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  margin-right: 16rpx;
+  border-radius: 16rpx;
+  background-color: #F5F5F5;
+  min-width: 120rpx;
+}
+
+.hourly-item--current {
+  background: linear-gradient(135deg, #3792ED, #15559E);
+  box-shadow: 0 4rpx 16rpx rgba(55, 146, 237, 0.3);
+}
+
+.hourly-item--current .hourly-time,
+.hourly-item--current .hourly-icon,
+.hourly-item--current .hourly-text,
+.hourly-item--current .hourly-temp {
+  color: #FFFFFF;
+}
+
+.hourly-time {
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.hourly-icon {
+  font-size: 44rpx;
+  margin-bottom: 8rpx;
+  line-height: 1;
+  display: block;
+}
+
+.hourly-text {
+  font-size: 22rpx;
+  color: #666666;
+  margin-bottom: 8rpx;
+  font-weight: 500;
+}
+
+.hourly-temp {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  background-color: #3792ED;
+}
+
+.header__user {
+  display: flex;
+  align-items: center;
+}
+
+.header__avatar {
+  font-size: 64rpx;
+  margin-right: 24rpx;
+}
+
+.header__name {
+  font-size: 36rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.header__actions {
+  display: flex;
+}
+
+.header__icon {
+  font-size: 48rpx;
+}
+
+.voice-section {
+  background: linear-gradient(135deg, #3792ED, #15559E);
+  padding: 64rpx 32rpx;
+  text-align: center;
+}
+
+.voice-section__title {
+  font-size: 36rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 48rpx;
+}
+
+.voice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 200rpx;
+  height: 200rpx;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: visible;
+}
+
+.voice-btn--recording {
+  background: rgba(231, 76, 60, 0.3);
+  border-color: rgba(231, 76, 60, 0.8);
+  transform: scale(1.05);
+  animation: btn-recording 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes btn-recording {
+  from {
+    box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4);
+  }
+  to {
+    box-shadow: 0 0 0 20rpx rgba(231, 76, 60, 0);
+  }
+}
+
+.voice-btn__icon {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+}
+
+.voice-btn__text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+}
+
+/* 录音状态 */
+.voice-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.voice-status__text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 24rpx;
+  font-weight: 500;
+}
+
+/* 声波容器 */
+.voice-wave-container {
+  position: relative;
+  width: 200rpx;
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 脉冲光环 */
+.voice-pulse-ring {
+  position: absolute;
+  width: 120rpx;
+  height: 120rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+.voice-pulse-ring--2 {
+  animation-delay: 0.5s;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* 声波动画 - 增强版 */
+.voice-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  height: 80rpx;
+  z-index: 1;
+}
+
+.wave-bar {
+  width: 6rpx;
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.6) 100%);
+  border-radius: 3rpx;
+  animation: wave-enhanced 0.8s ease-in-out infinite;
+  box-shadow: 0 0 10rpx rgba(255, 255, 255, 0.5);
+}
+
+.wave-bar--1 { height: 30rpx; animation-delay: 0s; }
+.wave-bar--2 { height: 50rpx; animation-delay: 0.1s; }
+.wave-bar--3 { height: 70rpx; animation-delay: 0.2s; }
+.wave-bar--4 { height: 60rpx; animation-delay: 0.3s; }
+.wave-bar--5 { height: 80rpx; animation-delay: 0.4s; }
+.wave-bar--6 { height: 60rpx; animation-delay: 0.5s; }
+.wave-bar--7 { height: 70rpx; animation-delay: 0.6s; }
+.wave-bar--8 { height: 50rpx; animation-delay: 0.7s; }
+.wave-bar--9 { height: 40rpx; animation-delay: 0.8s; }
+.wave-bar--10 { height: 30rpx; animation-delay: 0.9s; }
+
+@keyframes wave-enhanced {
+  0%, 100% { 
+    transform: scaleY(0.5);
+    opacity: 0.6;
+  }
+  50% { 
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* 识别中动画 */
+.recognizing-animation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  height: 80rpx;
+}
+
+.recognizing-dot {
+  width: 20rpx;
+  height: 20rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+  animation: recognizing-dot 1.4s ease-in-out infinite;
+  box-shadow: 0 0 20rpx rgba(255, 255, 255, 0.8);
+}
+
+.recognizing-dot:nth-child(1) { animation-delay: 0s; }
+.recognizing-dot:nth-child(2) { animation-delay: 0.2s; }
+.recognizing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes recognizing-dot {
+  0%, 80%, 100% { 
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  40% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 思考中动画 */
+.thinking-animation {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thinking-brain {
+  font-size: 80rpx;
+  animation: brain-pulse 1.5s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes brain-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.thinking-sparkles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 32rpx;
+  animation: sparkle 1.2s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) {
+  top: 0;
+  left: 0;
+  animation-delay: 0s;
+}
+
+.sparkle:nth-child(2) {
+  top: 10rpx;
+  right: 0;
+  animation-delay: 0.4s;
+}
+
+.sparkle:nth-child(3) {
+  bottom: 0;
+  left: 20rpx;
+  animation-delay: 0.8s;
+}
+
+@keyframes sparkle {
+  0%, 100% { 
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+  50% { 
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+/* 语音按钮波纹效果 */
+.voice-btn__ripple {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(231, 76, 60, 0.3);
+  animation: btn-ripple 1s ease-out infinite;
+}
+
+@keyframes btn-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* 语音结果显示 - 带高亮 */
+.voice-result {
+  margin-top: 32rpx;
+  padding: 24rpx 32rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 24rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.voice-result__label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.voice-result__text {
+  font-size: 32rpx;
+  color: #FFFFFF;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* 关键词高亮样式 */
+.keyword-highlight {
+  color: #FFD700;
+  font-weight: bold;
+  text-shadow: 0 0 10rpx rgba(255, 215, 0, 0.5);
+}
+
+.voice-section__hint {
+  margin-top: 32rpx;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.response-section {
+  padding: 32rpx;
+  background-color: #FFFFFF;
+}
+
+.response-card {
+  background-color: #F5F5F5;
+  border-radius: 24rpx;
+  padding: 32rpx;
+}
+
+.response-card__header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.response-card__icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
+.response-card__title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.response-card__content {
+  font-size: 32rpx;
+  color: #333333;
+  line-height: 1.6;
+  margin-bottom: 32rpx;
+}
+
+.response-card__actions {
+  display: flex;
+  gap: 24rpx;
+}
+
+.response-card__btn {
+  padding: 16rpx 32rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.response-card__btn--primary {
+  background-color: #3792ED;
+  color: #FFFFFF;
+}
+
+.section {
+  padding: 32rpx;
+}
+
+.section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.section__title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.section__right {
+  display: flex;
+  align-items: center;
+}
+
+.section__more {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.weather-info {
+  font-size: 28rpx;
+  color: #666666;
+  background-color: #FFFFFF;
+  padding: 8rpx 24rpx;
+  border-radius: 24rpx;
+}
+
+.reminder-list {
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+}
+
+.reminder-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 2rpx solid #E5E5E5;
+}
+
+.reminder-item:last-child {
+  border-bottom: none;
+}
+
+.reminder-item--completed {
+  opacity: 0.6;
+}
+
+.reminder-item__check {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40rpx;
+  color: #CCCCCC;
+}
+
+.reminder-item__content {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.reminder-item__title {
+  display: block;
+  font-size: 32rpx;
+  color: #333333;
+}
+
+.reminder-item__time {
+  display: block;
+  font-size: 28rpx;
+  color: #3792ED;
+  margin-top: 8rpx;
+}
+
+.reminder-item__category {
+  font-size: 24rpx;
+  color: #999999;
+  background-color: #F5F5F5;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.empty-reminder {
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 64rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* ========== 快捷功能 — 国际赛事级 SVG 精装版 ========== */
+
+/* 入场动画 —— 适老化：简化，不分散注意力 */
+@keyframes quickItemIn {
+  0%   { opacity: 0; transform: translateY(20rpx); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 整体容器 */
+.quick-section {
+  margin: 0 24rpx 32rpx;
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 36rpx 28rpx 40rpx;
+  box-shadow:
+    0 2rpx 8rpx rgba(0,0,0,0.04),
+    0 8rpx 32rpx rgba(0, 0, 0, 0.07);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 容器顶部彩虹装饰线 */
+.quick-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7rpx;
+  background: linear-gradient(90deg,
+    #FF6B6B 0%, #FF6B6B 12.5%,
+    #4ECDC4 12.5%, #4ECDC4 25%,
+    #45B7D1 25%, #45B7D1 37.5%,
+    #26de81 37.5%, #26de81 50%,
+    #FC5C7D 50%, #FC5C7D 62.5%,
+    #f7971e 62.5%, #f7971e 75%,
+    #fd79a8 75%, #fd79a8 87.5%,
+    #6C5CE7 87.5%, #6C5CE7 100%
+  );
+  border-radius: 32rpx 32rpx 0 0;
+}
+
+/* 容器右下角装饰光晕 */
+.quick-section::after {
+  content: '';
+  position: absolute;
+  right: -40rpx;
+  bottom: -40rpx;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108,92,231,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* 标题栏 */
+.quick-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36rpx;
+}
+
+.quick-section__title-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.quick-section__title-bar {
+  width: 8rpx;
+  height: 40rpx;
+  background: linear-gradient(180deg, #FF6B6B, #6C5CE7);
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+}
+
+.quick-section__title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: 2rpx;
+}
+
+.quick-section__subtitle-wrap {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #f8f9ff, #eef2ff);
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #e8ecff;
+}
+
+.quick-section__subtitle {
+  font-size: 24rpx;
+  color: #8890bb;
+  margin-right: 6rpx;
+}
+
+.quick-section__count {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #6C5CE7;
+}
+
+/* 网格布局 —— 4列2行 */
+.quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+/* 每个功能项 —— 适老化改造 */
+.quick-item {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28rpx 0 36rpx; /* 增加上下间距 */
+  position: relative;
+  /* 适老化：最小触控面积 ≥ 88rpx × 88rpx */
+  min-height: 240rpx;
+}
+
+/* 上排 4 项底部加分割线 */
+.quick-item--top {
+  border-bottom: 1rpx solid #f2f4f8;
+}
+
+/* 点击态 —— 简化，仅轻微缩放 */
+.quick-item--hover .quick-item__icon-wrap {
+  transform: scale(0.95);
+  transition: transform 0.15s ease;
+}
+
+.quick-item--hover .quick-item__name {
+  color: #1890ff;
+}
+
+/* 图标外层包裹（承载光晕） */
+.quick-item__icon-wrap {
+  position: relative;
+  width: 140rpx; /* 放大：112 → 140 */
+  height: 160rpx; /* 增加高度 */
+  margin-bottom: 18rpx; /* 增加与文字间距 */
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* SVG 图标容器 —— 适老化：更清晰的阴影 */
+.quick-item__icon-wrap quick-icon {
+  position: relative;
+  z-index: 2;
+  /* 适度阴影 */
+  filter: drop-shadow(0 4rpx 10rpx rgba(0,0,0,0.12));
+}
+
+/* 底部光晕 —— 简化动画 */
+.quick-item__glow {
+  position: absolute;
+  bottom: 6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  z-index: 1;
+  filter: blur(10rpx);
+  opacity: 0.5;
+  /* 移除复杂呼吸动画 */
+}
+
+/* 标签徽章 —— 放大 */
+.quick-item__badge {
+  position: absolute;
+  top: -8rpx;
+  right: -10rpx;
+  background: linear-gradient(135deg, #f7971e, #E67E22);
+  padding: 6rpx 14rpx;
+  border-radius: 20rpx;
+  z-index: 10;
+  box-shadow: 0 3rpx 8rpx rgba(247, 151, 30, 0.4);
+  border: 2rpx solid rgba(255,255,255,0.8);
+}
+
+.quick-item__badge--orange {
+  background: linear-gradient(135deg, #f7971e, #E67E22);
+  box-shadow: 0 3rpx 8rpx rgba(247, 151, 30, 0.4);
+}
+
+.quick-item__badge--red {
+  background: linear-gradient(135deg, #FC5C7D, #C0392B);
+  box-shadow: 0 3rpx 8rpx rgba(252, 92, 125, 0.4);
+}
+
+.quick-item__badge--green {
+  background: linear-gradient(135deg, #26de81, #20bf6b);
+  box-shadow: 0 3rpx 8rpx rgba(38, 222, 129, 0.4);
+}
+
+.quick-item__badge-text {
+  font-size: 22rpx; /* 放大：19 → 22 */
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 1rpx;
+}
+
+/* 功能名称 —— 适老化：加大加粗 */
+.quick-item__name {
+  font-size: 34rpx; /* 放大：27 → 34 */
+  font-weight: 600; /* 保持粗体 */
+  color: #333333;
+  text-align: center;
+  line-height: 1.4; /* 增加行高 */
+  letter-spacing: 2rpx; /* 增加字间距 */
+  transition: color 0.15s ease;
+}
+
+
+
+
+
+.health-cards {
+  display: flex;
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+}
+
+.health-card {
+  flex: 1;
+  text-align: center;
+}
+
+.health-card__label {
+  display: block;
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 16rpx;
+}
+
+.health-card__value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.health-card__unit {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.sos-section {
+  padding: 32rpx;
+}
+
+.sos-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx;
+  background-color: #E74C3C;
+  border-radius: 24rpx;
+}
+
+.sos-btn__icon {
+  font-size: 64rpx;
+  margin-right: 24rpx;
+}
+
+.sos-btn__text {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}

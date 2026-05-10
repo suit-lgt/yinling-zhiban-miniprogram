@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="header">
+    <text class="header__back" bindtap="goBack">返回</text>
+  </view>
+
+  <view class="calendar">
+    <view class="calendar-header">
+      <text class="calendar-nav" bindtap="prevMonth">&lt;</text>
+      <text class="calendar-title">{{currentYear}}年 {{currentMonth + 1}}月</text>
+      <text class="calendar-nav" bindtap="nextMonth">&gt;</text>
+    </view>
+    
+    <view class="calendar-weekdays">
+      <text wx:for="{{weekDays}}" wx:key="*this" class="weekday">{{item}}</text>
+    </view>
+    
+    <view class="calendar-days">
+      <view wx:for="{{calendarDays}}" wx:key="index" class="day {{!item.day ? 'day--empty' : ''}} {{item.isToday ? 'day--today' : ''}} {{item.isSelected ? 'day--selected' : ''}} {{item.hasMemo ? 'day--has-memo' : ''}}" bindtap="selectDate" data-day="{{item.day}}" data-date="{{item.date}}">
+        <text>{{item.day}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="memo-section">
+    <view class="section-header">
+      <text class="section-title">{{formatSelectedDate}}</text>
+      <text class="add-btn-mini" bindtap="addMemo">+ 添加</text>
+    </view>
+    
+    <view class="memo-list" wx:if="{{selectedMemos.length > 0}}">
+      <view wx:for="{{selectedMemos}}" wx:key="id" class="memo-item {{item.completed ? 'memo-item--completed' : ''}}">
+        <view class="memo-item__check" bindtap="toggleComplete" data-id="{{item.id}}">
+          <text>{{item.completed ? '✓' : '○'}}</text>
+        </view>
+        <view class="memo-item__content">
+          <text class="memo-item__icon">{{item.icon}}</text>
+          <view class="memo-item__info">
+            <text class="memo-item__title">{{item.title}}</text>
+            <text class="memo-item__time" wx:if="{{item.reminder_time}}">{{item.reminder_time}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="empty" wx:else>
+      <text class="empty__text">暂无事务</text>
+      <text class="empty__hint">点击"添加"创建新事务</text>
+    </view>
+  </view>
+</view>

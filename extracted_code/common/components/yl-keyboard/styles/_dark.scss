@@ -1,0 +1,36 @@
+// 深色主题样式 - 银龄智伴键盘
+// 适老化设计：高对比度、大按钮、大字体
+
+.keyboard-container.theme-dark {
+  // 背景
+  --kb-bg: #1C1C1E;
+  --kb-key-bg: #3C3C3E;
+  --kb-key-text: #FFFFFF;
+  --kb-key-shadow: rgba(0, 0, 0, 0.3);
+  --kb-key-active: #505050;
+  --kb-key-function-bg: #2C2C2E;
+  --kb-accent: #64B5F6;
+  --kb-candidate-bg: #2C3E50;
+  --kb-candidate-text: #64B5F6;
+  --kb-candidate-selected: #34495E;
+  --kb-pinyin-bg: #2C3E50;
+  --kb-pinyin-text: #64B5F6;
+  --kb-toolbar-bg: #2C2C2E;
+  --kb-tab-bg: #3C3C3E;
+  --kb-tab-text: #AAAAAA;
+  --kb-tab-active-bg: #64B5F6;
+  --kb-tab-active-text: #FFFFFF;
+  --kb-text-primary: #FFFFFF;
+  --kb-text-secondary: #AAAAAA;
+  --kb-border: #4A4A4A;
+  --kb-danger: #E74C3C;
+  --kb-success: #27AE60;
+  
+  // 适老化尺寸
+  --kb-key-size: 48px;
+  --kb-key-height: 52px;
+  --kb-font-size: 20px;
+  --kb-key-gap: 4px;
+  --kb-key-radius: 8px;
+  --kb-container-radius: 12px;
+}

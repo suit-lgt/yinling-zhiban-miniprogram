@@ -1,0 +1,309 @@
+/**
+ * 全局公共样式
+ * 所有页面共享的基础样式
+ */
+
+/* ==================== 基础重置 ==================== */
+
+page {
+  background-color: #FFFFFF;
+  font-size: 18px;
+  color: #333333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+}
+
+view,
+text,
+image,
+button,
+input,
+textarea,
+scroll-view {
+  box-sizing: border-box;
+}
+
+/* ==================== 工具类 ==================== */
+
+/* 布局 */
+.flex { display: flex; }
+.flex-column { flex-direction: column; }
+.flex-center { justify-content: center; align-items: center; }
+.flex-between { justify-content: space-between; }
+.flex-around { justify-content: space-around; }
+.flex-start { justify-content: flex-start; }
+.flex-end { justify-content: flex-end; }
+.flex-1 { flex: 1; }
+.flex-wrap { flex-wrap: wrap; }
+
+/* 定位 */
+.position-relative { position: relative; }
+.position-absolute { position: absolute; }
+.position-fixed { position: fixed; }
+
+/* 文本 */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-bold { font-weight: bold; }
+.text-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text-ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 间距 */
+.mt-xs { margin-top: 4px; }
+.mt-sm { margin-top: 8px; }
+.mt-md { margin-top: 16px; }
+.mt-lg { margin-top: 24px; }
+.mb-xs { margin-bottom: 4px; }
+.mb-sm { margin-bottom: 8px; }
+.mb-md { margin-bottom: 16px; }
+.mb-lg { margin-bottom: 24px; }
+.ml-xs { margin-left: 4px; }
+.ml-sm { margin-left: 8px; }
+.ml-md { margin-left: 16px; }
+.mr-xs { margin-right: 4px; }
+.mr-sm { margin-right: 8px; }
+.mr-md { margin-right: 16px; }
+
+.pt-xs { padding-top: 4px; }
+.pt-sm { padding-top: 8px; }
+.pt-md { padding-top: 16px; }
+.pt-lg { padding-top: 24px; }
+.pb-xs { padding-bottom: 4px; }
+.pb-sm { padding-bottom: 8px; }
+.pb-md { padding-bottom: 16px; }
+.pb-lg { padding-bottom: 24px; }
+.pl-xs { padding-left: 4px; }
+.pl-sm { padding-left: 8px; }
+.pl-md { padding-left: 16px; }
+.pr-xs { padding-right: 4px; }
+.pr-sm { padding-right: 8px; }
+.pr-md { padding-right: 16px; }
+
+/* 尺寸 */
+.width-100 { width: 100%; }
+.height-100 { height: 100%; }
+
+/* 边框 */
+.border { border: 1px solid #E5E5E5; }
+.border-top { border-top: 1px solid #E5E5E5; }
+.border-bottom { border-bottom: 1px solid #E5E5E5; }
+
+/* 圆角 */
+.radius-sm { border-radius: 4px; }
+.radius-md { border-radius: 8px; }
+.radius-lg { border-radius: 12px; }
+.radius-circle { border-radius: 50%; }
+
+/* 阴影 */
+.shadow-sm { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+.shadow-md { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+.shadow-lg { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15); }
+
+/* 颜色 */
+.bg-white { background-color: #FFFFFF; }
+.bg-gray { background-color: #F5F5F5; }
+.bg-primary { background-color: #3792ED; }
+.text-primary { color: #3792ED; }
+.text-secondary { color: #666666; }
+.text-placeholder { color: #999999; }
+.text-white { color: #FFFFFF; }
+
+/* ==================== 页面容器 ==================== */
+
+.container {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+}
+
+.page-content {
+  padding: 16px;
+  min-height: calc(100vh - 50px - 60px);
+}
+
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-area-top {
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+/* ==================== 卡片 ==================== */
+
+.card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 12px;
+}
+
+/* ==================== 列表 ==================== */
+
+.list-item {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 12px 16px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.list-item:active {
+  background-color: #F5F5F5;
+}
+
+/* ==================== 按钮 ==================== */
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:active {
+  opacity: 0.8;
+}
+
+.btn-primary {
+  background-color: #3792ED;
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background-color: #F5F5F5;
+  color: #333333;
+}
+
+.btn-danger {
+  background-color: #E74C3C;
+  color: #FFFFFF;
+}
+
+.btn-disabled {
+  background-color: #CCCCCC;
+  color: #999999;
+  cursor: not-allowed;
+}
+
+/* ==================== 输入框 ==================== */
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  font-size: 18px;
+  color: #333333;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+}
+
+.input:focus {
+  border-color: #3792ED;
+  outline: none;
+}
+
+.input-placeholder {
+  color: #999999;
+}
+
+/* ==================== 空状态 ==================== */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.empty-image {
+  width: 200px;
+  height: 200px;
+  margin-bottom: 16px;
+}
+
+.empty-text {
+  font-size: 16px;
+  color: #999999;
+  text-align: center;
+}
+
+/* ==================== 加载 ==================== */
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #E5E5E5;
+  border-top-color: #3792ED;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== 分隔线 ==================== */
+
+.divider {
+  height: 1px;
+  background-color: #E5E5E5;
+  margin: 16px 0;
+}
+
+/* ==================== 适老化专用 ==================== */
+
+.senior-btn {
+  min-height: 56px;
+  font-size: 20px;
+  padding: 16px 32px;
+}
+
+.senior-input {
+  min-height: 56px;
+  font-size: 20px;
+}
+
+.senior-text {
+  font-size: 20px;
+}
+
+.senior-title {
+  font-size: 26px;
+  font-weight: bold;
+}

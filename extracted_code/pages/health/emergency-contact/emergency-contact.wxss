@@ -1,0 +1,135 @@
+.page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding: 32rpx;
+  padding-bottom: 320rpx;
+}
+
+.header {
+  margin-bottom: 48rpx;
+}
+
+.header__title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.header__subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #999999;
+  margin-top: 16rpx;
+}
+
+.contact-list {
+  margin-bottom: 48rpx;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.contact-item__avatar {
+  width: 96rpx;
+  height: 96rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #3792ED;
+  color: #FFFFFF;
+  border-radius: 50%;
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-right: 24rpx;
+}
+
+.contact-item__info {
+  flex: 1;
+}
+
+.contact-item__name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.contact-item__phone {
+  display: block;
+  font-size: 28rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.contact-item__actions {
+  margin-left: 24rpx;
+}
+
+.contact-item__call {
+  padding: 16rpx 32rpx;
+  background-color: #27AE60;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  border-radius: 40rpx;
+}
+
+.empty {
+  display: flex;
+  justify-content: center;
+  padding: 96rpx;
+}
+
+.empty__text {
+  font-size: 32rpx;
+  color: #999999;
+}
+
+.sos-section {
+  margin-top: 48rpx;
+}
+
+.sos-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx;
+  background-color: #E74C3C;
+  border-radius: 24rpx;
+}
+
+.sos-btn__icon {
+  font-size: 64rpx;
+  margin-right: 24rpx;
+}
+
+.sos-btn__text {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.add-btn {
+  position: fixed;
+  right: 32rpx;
+  bottom: 160rpx;
+  width: 112rpx;
+  height: 112rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #3792ED;
+  border-radius: 50%;
+  box-shadow: 0 8rpx 24rpx rgba(55, 146, 237, 0.4);
+}
+
+.add-btn__icon {
+  font-size: 64rpx;
+  color: #FFFFFF;
+}

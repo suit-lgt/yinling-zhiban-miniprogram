@@ -1,0 +1,533 @@
+/* ========== 线上咨询页面样式 ========== */
+
+.page {
+  min-height: 100vh;
+  background: #f4f6fb;
+  padding-bottom: 40rpx;
+}
+
+/* ---- Hero Banner ---- */
+.consult-hero {
+  position: relative;
+  background: linear-gradient(145deg, #e84393, #fd79a8, #c0392b);
+  padding: 48rpx 36rpx 36rpx;
+  overflow: hidden;
+}
+
+.consult-hero__bg {
+  position: absolute;
+  top: -60rpx;
+  right: -60rpx;
+  width: 300rpx;
+  height: 300rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.consult-hero__content {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.consult-hero__icon {
+  font-size: 72rpx;
+  margin-right: 28rpx;
+  filter: drop-shadow(0 4rpx 12rpx rgba(0,0,0,0.2));
+}
+
+.consult-hero__title {
+  display: block;
+  font-size: 46rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 3rpx;
+  margin-bottom: 8rpx;
+}
+
+.consult-hero__desc {
+  display: block;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 2rpx;
+}
+
+/* 统计数字 */
+.consult-hero__stats {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 24rpx;
+  padding: 20rpx 0;
+  backdrop-filter: blur(4px);
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-item__num {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1;
+  margin-bottom: 6rpx;
+}
+
+.stat-item__label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ---- 分类导航 ---- */
+.category-section {
+  margin: 28rpx 24rpx 0;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 28rpx 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+}
+
+.category-section__header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title-bar {
+  width: 8rpx;
+  height: 36rpx;
+  background: linear-gradient(180deg, #fd79a8, #e84393);
+  border-radius: 4rpx;
+  margin-right: 14rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #222222;
+}
+
+/* 分类滚动条 */
+.category-scroll {
+  white-space: nowrap;
+  display: flex;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #f4f6fb;
+  border-radius: 44rpx;
+  padding: 16rpx 28rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.category-chip--active {
+  box-shadow: 0 4rpx 16rpx rgba(232, 67, 147, 0.35);
+}
+
+.category-chip__icon {
+  font-size: 34rpx;
+  margin-right: 10rpx;
+}
+
+.category-chip__name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #444;
+}
+
+.category-chip--active .category-chip__name {
+  color: #FFFFFF;
+}
+
+/* ---- 问题列表 ---- */
+.qa-section {
+  margin: 24rpx 24rpx 0;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 28rpx 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+}
+
+.qa-section__header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.qa-section__tag {
+  margin-left: auto;
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  border-radius: 20rpx;
+  padding: 6rpx 18rpx;
+  border: 1rpx solid #ffcc80;
+}
+
+.qa-section__tag-text {
+  font-size: 22rpx;
+  color: #e65100;
+  font-weight: 600;
+}
+
+/* 问题卡片 */
+.qa-card {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 16rpx;
+  border-bottom: 1rpx solid #f2f4f8;
+  transition: background 0.15s;
+}
+
+.qa-card:last-child {
+  border-bottom: none;
+}
+
+.qa-card--hover {
+  background: #fdf0f7;
+  border-radius: 16rpx;
+}
+
+.qa-card__left {
+  margin-right: 20rpx;
+}
+
+.qa-card__num {
+  width: 52rpx;
+  height: 52rpx;
+  background: linear-gradient(135deg, #fd79a8, #e84393);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.qa-card__body {
+  flex: 1;
+  overflow: hidden;
+}
+
+.qa-card__question {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+  line-height: 1.5;
+  margin-bottom: 8rpx;
+}
+
+.qa-card__preview {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qa-card__right {
+  margin-left: 16rpx;
+}
+
+.qa-card__arrow {
+  font-size: 48rpx;
+  color: #CCCCCC;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* ---- 自由提问入口 ---- */
+.ask-banner {
+  margin: 24rpx 24rpx 0;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 28rpx;
+  padding: 32rpx 28rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 8rpx 28rpx rgba(102, 126, 234, 0.35);
+}
+
+.ask-banner__icon-wrap {
+  width: 88rpx;
+  height: 88rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.ask-banner__icon {
+  font-size: 48rpx;
+}
+
+.ask-banner__content {
+  flex: 1;
+}
+
+.ask-banner__title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 6rpx;
+}
+
+.ask-banner__desc {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.8);
+}
+
+.ask-banner__btn {
+  background: rgba(255,255,255,0.25);
+  border-radius: 40rpx;
+  padding: 16rpx 28rpx;
+  border: 1rpx solid rgba(255,255,255,0.4);
+  flex-shrink: 0;
+}
+
+.ask-banner__btn-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* ---- 页脚 ---- */
+.page-footer {
+  margin-top: 36rpx;
+  text-align: center;
+  padding: 0 40rpx;
+}
+
+.page-footer__text {
+  font-size: 22rpx;
+  color: #BBBBBB;
+  line-height: 1.5;
+}
+
+/* ---- 答案弹窗 ---- */
+.answer-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-end;
+  z-index: 1000;
+}
+
+.answer-panel {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 40rpx 40rpx 0 0;
+  padding: 0 0 40rpx;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.answer-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 36rpx 24rpx;
+  border-bottom: 1rpx solid #f2f4f8;
+}
+
+.answer-panel__category-tag {
+  border-radius: 24rpx;
+  padding: 10rpx 24rpx;
+}
+
+.answer-panel__category-tag text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.answer-panel__close {
+  width: 60rpx;
+  height: 60rpx;
+  background: #f4f6fb;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #888;
+}
+
+.answer-panel__question-wrap {
+  display: flex;
+  align-items: flex-start;
+  padding: 28rpx 36rpx 20rpx;
+}
+
+.answer-panel__question-label {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #e84393;
+  margin-right: 16rpx;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.answer-panel__question {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222222;
+  line-height: 1.6;
+}
+
+.answer-panel__divider {
+  height: 1rpx;
+  background: #f2f4f8;
+  margin: 0 36rpx 24rpx;
+}
+
+.answer-panel__scroll {
+  flex: 1;
+  padding: 0 36rpx;
+  max-height: 50vh;
+}
+
+.answer-panel__answer-wrap {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 28rpx;
+}
+
+.answer-panel__answer-label {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #667eea;
+  margin-right: 16rpx;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.answer-panel__answer {
+  font-size: 30rpx;
+  color: #333333;
+  line-height: 1.8;
+}
+
+/* 所需材料 */
+.answer-panel__materials {
+  background: #f8f9ff;
+  border-radius: 20rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 24rpx;
+  border-left: 6rpx solid #667eea;
+}
+
+.answer-panel__materials-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.answer-panel__material-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 10rpx;
+}
+
+.answer-panel__material-dot {
+  color: #667eea;
+  font-size: 32rpx;
+  line-height: 1.4;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+}
+
+.answer-panel__material-text {
+  font-size: 28rpx;
+  color: #444444;
+  line-height: 1.6;
+}
+
+/* 温馨提示 */
+.answer-panel__tip {
+  display: flex;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #fff9e6, #fff3cc);
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 24rpx;
+  border-left: 6rpx solid #f7971e;
+}
+
+.answer-panel__tip-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.answer-panel__tip-text {
+  font-size: 26rpx;
+  color: #795548;
+  line-height: 1.7;
+}
+
+/* 底部按钮 */
+.answer-panel__footer {
+  display: flex;
+  gap: 24rpx;
+  padding: 24rpx 36rpx 0;
+}
+
+.answer-panel__btn {
+  flex: 1;
+  height: 96rpx;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.answer-panel__btn text {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.answer-panel__btn--outline {
+  border: 2rpx solid #e0e0e0;
+  background: #FFFFFF;
+}
+
+.answer-panel__btn--outline text {
+  color: #666666;
+}
+
+.answer-panel__btn--primary {
+  background: linear-gradient(135deg, #fd79a8, #e84393);
+  box-shadow: 0 6rpx 20rpx rgba(232, 67, 147, 0.35);
+}
+
+.answer-panel__btn--primary text {
+  color: #FFFFFF;
+}

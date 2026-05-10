@@ -1,0 +1,10 @@
+{
+  "name": "sparkChat",
+  "version": "1.0.0",
+  "description": "讯飞星火大模型对话云函数",
+  "main": "index.js",
+  "dependencies": {
+    "ws": "^8.14.2",
+    "wx-server-sdk": "latest"
+  }
+}

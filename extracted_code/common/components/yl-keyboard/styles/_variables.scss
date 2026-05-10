@@ -1,0 +1,146 @@
+// 键盘主题变量 - 适老化设计标准
+// 字体大小 ≥ 20px，按键最小 48x48px
+
+// 浅色主题变量
+$light-theme: (
+  // 背景色
+  bg: #D1D5DB,
+  // 按键背景
+  key-bg: #FFFFFF,
+  // 按键文字
+  key-text: #333333,
+  // 按键阴影
+  key-shadow: rgba(0, 0, 0, 0.15),
+  // 按键按下
+  key-active: #C8C8C8,
+  // 功能键背景
+  key-function-bg: #A8A8A8,
+  // 强调色
+  accent: #3792ED,
+  // 候选词背景
+  candidate-bg: #E8F4FD,
+  // 候选词文字
+  candidate-text: #3792ED,
+  // 候选词选中
+  candidate-selected: #D0E8FA,
+  // 输入拼音背景
+  pinyin-bg: #E8F4FD,
+  // 输入拼音文字
+  pinyin-text: #3792ED,
+  // 工具栏背景
+  toolbar-bg: #FFFFFF,
+  // Tab背景
+  tab-bg: #FFFFFF,
+  // Tab文字
+  tab-text: #666666,
+  // Tab选中背景
+  tab-active-bg: #3792ED,
+  // Tab选中文字
+  tab-active-text: #FFFFFF,
+  // 文字主色
+  text-primary: #333333,
+  // 文字次色
+  text-secondary: #666666,
+  // 边框色
+  border: #E0E0E0,
+  // 危险色
+  danger: #E74C3C,
+  // 成功色
+  success: #27AE60,
+);
+
+// 深色主题变量
+$dark-theme: (
+  // 背景色
+  bg: #1C1C1E,
+  // 按键背景
+  key-bg: #3C3C3E,
+  // 按键文字
+  key-text: #FFFFFF,
+  // 按键阴影
+  key-shadow: rgba(0, 0, 0, 0.3),
+  // 按键按下
+  key-active: #505050,
+  // 功能键背景
+  key-function-bg: #2C2C2E,
+  // 强调色
+  accent: #64B5F6,
+  // 候选词背景
+  candidate-bg: #2C3E50,
+  // 候选词文字
+  candidate-text: #64B5F6,
+  // 候选词选中
+  candidate-selected: #34495E,
+  // 输入拼音背景
+  pinyin-bg: #2C3E50,
+  // 输入拼音文字
+  pinyin-text: #64B5F6,
+  // 工具栏背景
+  toolbar-bg: #2C2C2E,
+  // Tab背景
+  tab-bg: #3C3C3E,
+  // Tab文字
+  tab-text: #AAAAAA,
+  // Tab选中背景
+  tab-active-bg: #64B5F6,
+  // Tab选中文字
+  tab-active-text: #FFFFFF,
+  // 文字主色
+  text-primary: #FFFFFF,
+  // 文字次色
+  text-secondary: #AAAAAA,
+  // 边框色
+  border: #4A4A4A,
+  // 危险色
+  danger: #E74C3C,
+  // 成功色
+  success: #27AE60,
+);
+
+// 适老化设计常量
+$accessibility: (
+  // 最小按键尺寸
+  min-key-size: 48px,
+  // 最小字体大小
+  min-font-size: 20px,
+  // 按键间距
+  key-gap: 4px,
+  // 按键圆角
+  key-radius: 8px,
+  // 容器圆角
+  container-radius: 12px,
+  // 颜色对比度最小值
+  min-contrast-ratio: 4.5,
+);
+
+// 动画配置
+$animation: (
+  // 按键反馈时长
+  key-feedback-duration: 0.1s,
+  // 切换动画时长
+  transition-duration: 0.2s,
+  // 弹性动画
+  bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55),
+  // 平滑动画
+  ease: ease-in-out,
+);
+
+// 主题混合宏
+@mixin theme($property, $light-value, $dark-value) {
+  #{$property}: $light-value;
+  
+  &.theme-dark {
+    #{$property}: $dark-value;
+  }
+}
+
+// 获取主题变量
+@function get-theme-var($theme-map, $key) {
+  @return map-get($theme-map, $key);
+}
+
+// 使用主题变量
+@mixin use-theme($theme-map) {
+  background-color: get-theme-var($theme-map, bg);
+  color: get-theme-var($theme-map, text-primary);
+}

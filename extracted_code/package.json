@@ -1,0 +1,38 @@
+{
+  "name": "yinling-zhiban",
+  "version": "1.0.0",
+  "description": "银龄智伴 - 老年人智能助手应用",
+  "main": "src/main.js",
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "dev:mp-weixin": "vue-cli-service uni-build --watch --platform mp-weixin",
+    "build:mp-weixin": "vue-cli-service uni-build --platform mp-weixin"
+  },
+  "dependencies": {
+    "@pinyin-pro/data": "^1.3.1",
+    "axios": "^1.6.8",
+    "axios-adapter-uniapp": "^0.1.4",
+    "js-audio-recorder": "^1.0.7",
+    "pinyin-pro": "^3.28.0",
+    "vue": "^2.6.14",
+    "vue-router": "^3.6.5"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-app": "^2.0.2-5000520260324002",
+    "@dcloudio/uni-app-plus": "^2.0.2-5000520260324002",
+    "@dcloudio/uni-cli-i18n": "^2.0.2-5000520260324002",
+    "@dcloudio/uni-cli-shared": "^2.0.2-5000520260324002",
+    "@dcloudio/uni-h5": "^2.0.2-5000520260324002",
+    "@dcloudio/uni-mp-weixin": "^2.0.2-5000520260324002",
+    "@dcloudio/vue-cli-plugin-uni": "^2.0.2-5000520260324002",
+    "@vue/cli-service": "^5.0.8",
+    "sass": "^1.69.0",
+    "sass-loader": "^13.3.0",
+    "vue-template-compiler": "^2.6.14"
+  },
+  "browserslist": [
+    "Android >= 4.4",
+    "ios >= 9"
+  ]
+}

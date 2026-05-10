@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="logo">
+    <text class="logo__text">银龄智伴</text>
+    <text class="logo__sub">让科技温暖每一位老人</text>
+  </view>
+
+  <view class="form">
+    <input class="form-input" value="{{form.phone}}" type="number" placeholder="请输入手机号" bindinput="onPhoneInput" />
+    <input class="form-input" value="{{form.password}}" password placeholder="请输入密码" bindinput="onPasswordInput" />
+    
+    <view class="form__options">
+      <text class="form__link" bindtap="goToRegister">立即注册</text>
+      <text class="form__link" bindtap="goToAgreement">用户协议</text>
+    </view>
+    
+    <view class="login-btn" bindtap="handleLogin">
+      <text>登录</text>
+    </view>
+  </view>
+
+  <view class="other-login">
+    <text class="other-login__text">其他登录方式</text>
+    <view class="other-login__icons">
+      <view class="other-login__icon" bindtap="wechatLogin">
+        <text>微信</text>
+      </view>
+    </view>
+  </view>
+</view>

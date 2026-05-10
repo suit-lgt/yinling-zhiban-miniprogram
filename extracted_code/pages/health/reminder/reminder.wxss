@@ -1,0 +1,94 @@
+.page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding: 32rpx;
+  padding-bottom: 160rpx;
+}
+
+.header {
+  margin-bottom: 48rpx;
+}
+
+.header__title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.reminder-types {
+  margin-bottom: 48rpx;
+}
+
+.reminder-type {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.reminder-type__icon {
+  font-size: 56rpx;
+  margin-right: 24rpx;
+}
+
+.reminder-type__info {
+  flex: 1;
+}
+
+.reminder-type__name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.reminder-type__count {
+  display: block;
+  font-size: 28rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.reminder-type__arrow {
+  font-size: 32rpx;
+  color: #CCCCCC;
+}
+
+.section-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.settings, .reminder-time {
+  margin-bottom: 48rpx;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.setting-item text {
+  font-size: 32rpx;
+  color: #333333;
+}
+
+.picker {
+  display: flex;
+  align-items: center;
+}
+
+.picker__arrow {
+  color: #999999;
+  margin-left: 16rpx;
+}

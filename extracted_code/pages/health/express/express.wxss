@@ -1,0 +1,155 @@
+.page {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding: 32rpx;
+  padding-bottom: 160rpx;
+}
+
+.header {
+  margin-bottom: 48rpx;
+}
+
+.header__title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.search-area {
+  margin-bottom: 48rpx;
+}
+
+.input-wrapper {
+  margin-bottom: 24rpx;
+}
+
+.express-input {
+  width: 100%;
+  height: 96rpx;
+  padding: 0 24rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  box-sizing: border-box;
+}
+
+.company-select {
+  margin-bottom: 24rpx;
+}
+
+.picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 96rpx;
+  padding: 24rpx 32rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+}
+
+.picker__arrow {
+  color: #999999;
+}
+
+.query-btn {
+  height: 96rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #3792ED;
+  border-radius: 48rpx;
+}
+
+.query-btn text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.result {
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+}
+
+.result__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+  padding-bottom: 32rpx;
+  border-bottom: 2rpx solid #E5E5E5;
+}
+
+.result__company {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.result__number {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.result__status {
+  margin-bottom: 32rpx;
+}
+
+.result__status-text {
+  font-size: 32rpx;
+  color: #3792ED;
+  font-weight: 500;
+}
+
+.timeline {
+  position: relative;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 48rpx;
+  padding-bottom: 40rpx;
+}
+
+.timeline-item__dot {
+  position: absolute;
+  left: 0;
+  top: 8rpx;
+  width: 20rpx;
+  height: 20rpx;
+  background-color: #E5E5E5;
+  border-radius: 50%;
+}
+
+.timeline-item--first .timeline-item__dot {
+  background-color: #3792ED;
+}
+
+.timeline-item__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item__text {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.timeline-item__time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.empty {
+  display: flex;
+  justify-content: center;
+  padding: 96rpx;
+}
+
+.empty__text {
+  font-size: 28rpx;
+  color: #999999;
+}

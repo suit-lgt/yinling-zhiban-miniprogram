@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="header">
+    <text class="header__title">分类</text>
+  </view>
+
+  <view class="category-grid">
+    <view wx:for="{{categories}}" wx:key="id" class="category-item" style="background-color: {{item.color}};" bindtap="selectCategory" data-id="{{item.id}}">
+      <text class="category-item__icon">{{item.icon}}</text>
+      <text class="category-item__name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="app-section">
+    <text class="section-title">推荐应用</text>
+    <view class="app-list">
+      <view wx:for="{{apps}}" wx:key="id" class="app-item" bindtap="openApp" data-path="{{item.path}}">
+        <view class="app-item__icon" style="background-color: {{item.color}};">
+          {{item.icon}}
+        </view>
+        <view class="app-item__info">
+          <text class="app-item__name">{{item.name}}</text>
+          <text class="app-item__desc">{{item.desc}}</text>
+        </view>
+        <text class="app-item__arrow">></text>
+      </view>
+    </view>
+  </view>
+</view>

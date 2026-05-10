@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="header">
+    <text class="header__title">提醒设置</text>
+  </view>
+
+  <view class="reminder-types">
+    <view wx:for="{{reminderTypes}}" wx:key="id" class="reminder-type" bindtap="selectType" data-id="{{item.id}}">
+      <view class="reminder-type__icon">{{item.icon}}</view>
+      <view class="reminder-type__info">
+        <text class="reminder-type__name">{{item.name}}</text>
+        <text class="reminder-type__count">{{item.count}}个提醒</text>
+      </view>
+      <text class="reminder-type__arrow">></text>
+    </view>
+  </view>
+
+  <view class="settings">
+    <text class="section-title">提醒方式</text>
+    <view class="setting-item">
+      <text>声音提醒</text>
+      <switch checked="{{soundEnabled}}" bindchange="toggleSound" color="#3792ED" />
+    </view>
+    <view class="setting-item">
+      <text>震动提醒</text>
+      <switch checked="{{vibrateEnabled}}" bindchange="toggleVibrate" color="#3792ED" />
+    </view>
+    <view class="setting-item">
+      <text>通知栏提醒</text>
+      <switch checked="{{notificationEnabled}}" bindchange="toggleNotification" color="#3792ED" />
+    </view>
+  </view>
+
+  <view class="reminder-time">
+    <text class="section-title">提醒时间设置</text>
+    <view class="setting-item">
+      <text>提前提醒</text>
+      <picker value="{{advanceIndex}}" range="{{advanceOptions}}" bindchange="changeAdvance">
+        <view class="picker">
+          <text>{{advanceOptions[advanceIndex]}}</text>
+          <text class="picker__arrow">></text>
+        </view>
+      </picker>
+    </view>
+  </view>
+</view>

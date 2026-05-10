@@ -1,0 +1,619 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F0F5FF 0%, #F8FAFC 100%);
+  padding: 24rpx;
+  padding-bottom: 48rpx;
+}
+
+/* 页面标题 */
+.header {
+  margin-bottom: 32rpx;
+  padding: 0 8rpx;
+}
+
+.header__title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  letter-spacing: 2rpx;
+}
+
+.header__desc {
+  display: block;
+  font-size: 28rpx;
+  color: #666666;
+  margin-top: 12rpx;
+}
+
+/* 位置信息卡片 */
+.location-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.location-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 16rpx 0;
+}
+
+.location-item__icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.location-item__icon--start {
+  background: #E6F7FF;
+}
+
+.location-item__icon--end {
+  background: #FFF2F0;
+}
+
+.location-item__content {
+  flex: 1;
+}
+
+.location-item__label {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.location-item__value {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  line-height: 1.4;
+}
+
+.location-item__value-en {
+  display: block;
+  font-size: 22rpx;
+  color: #888888;
+  margin-top: 4rpx;
+}
+
+.location-item__input {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+  height: 48rpx;
+  line-height: 48rpx;
+}
+
+.location-item__placeholder {
+  font-size: 28rpx;
+  color: #CCCCCC;
+  font-weight: 400;
+}
+
+.location-item__action {
+  padding: 8rpx;
+}
+
+.location-item__refresh {
+  font-size: 32rpx;
+  opacity: 0.6;
+}
+
+/* 分隔线 */
+.location-divider {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+  margin-left: 32rpx;
+}
+
+.location-divider__line {
+  flex: 1;
+  height: 2rpx;
+  background: linear-gradient(90deg, #E8E8E8 0%, transparent 100%);
+  margin-right: 16rpx;
+}
+
+.location-divider__arrow {
+  width: 40rpx;
+  height: 40rpx;
+  background: #F5F5F5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 区域标题 */
+.section-title {
+  margin-bottom: 20rpx;
+  padding: 0 8rpx;
+}
+
+.section-title text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* 车型选择 */
+.taxi-types {
+  margin-bottom: 32rpx;
+}
+
+.taxi-type {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  border: 3rpx solid transparent;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.taxi-type:last-child {
+  margin-bottom: 0;
+}
+
+.taxi-type--selected {
+  background: #FAFBFC;
+  box-shadow: 0 4rpx 20rpx rgba(24, 144, 255, 0.15);
+}
+
+.taxi-type__icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.taxi-type__info {
+  flex: 1;
+}
+
+.taxi-type__name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.taxi-type__name-en {
+  display: block;
+  font-size: 22rpx;
+  color: #888888;
+  margin-top: 4rpx;
+}
+
+.taxi-type__desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.taxi-type__price-wrap {
+  text-align: right;
+  margin-right: 16rpx;
+  min-width: 120rpx;
+}
+
+.taxi-type__price {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.taxi-type__price--long {
+  font-size: 28rpx;
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFF1F0 100%);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #FA8C16;
+  display: inline-block;
+}
+
+.taxi-type__price-en {
+  display: block;
+  font-size: 18rpx;
+  color: #999999;
+  margin-top: 4rpx;
+  white-space: nowrap;
+}
+
+.taxi-type__distance {
+  display: block;
+  font-size: 20rpx;
+  color: #1890ff;
+  margin-top: 4rpx;
+  background: #E6F7FF;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  white-space: nowrap;
+}
+
+/* 距离徽章 */
+.location-item__distance {
+  margin-left: 16rpx;
+}
+
+.distance-badge {
+  display: inline-block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1890ff;
+  background: linear-gradient(135deg, #E6F7FF 0%, #F0F5FF 100%);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #1890ff30;
+}
+
+.taxi-type__check {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 36rpx;
+  height: 36rpx;
+  background: #52C41A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+/* 叫车按钮 */
+.call-taxi-wrap {
+  margin-bottom: 40rpx;
+}
+
+.call-taxi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1890FF 0%, #096DD9 100%);
+  border-radius: 48rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(24, 144, 255, 0.35);
+  transition: all 0.2s ease;
+}
+
+.call-taxi:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(24, 144, 255, 0.25);
+}
+
+.call-taxi--calling {
+  background: linear-gradient(135deg, #52C41A 0%, #389E0D 100%);
+  box-shadow: 0 8rpx 32rpx rgba(82, 196, 26, 0.35);
+}
+
+.call-taxi__icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
+.call-taxi__text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+}
+
+/* 常用目的地 */
+.recent-section {
+  margin-bottom: 32rpx;
+}
+
+.recent-list {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: background 0.2s ease;
+}
+
+.recent-item:last-child {
+  border-bottom: none;
+}
+
+.recent-item:active {
+  background: #F5F5F5;
+  border-radius: 16rpx;
+}
+
+.recent-item__icon {
+  width: 72rpx;
+  height: 72rpx;
+  background: #F6FFED;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.recent-item__info {
+  flex: 1;
+}
+
+.recent-item__name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.recent-item__name-en {
+  display: block;
+  font-size: 20rpx;
+  color: #888888;
+  margin-top: 4rpx;
+}
+
+.recent-item__address {
+  display: block;
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.recent-item__distance {
+  background: #F0F5FF;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.recent-item__distance text {
+  font-size: 24rpx;
+  color: #1890FF;
+  font-weight: 500;
+}
+
+/* 司机信息卡片 */
+.driver-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F6FFED 100%);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  border: 2rpx solid #B7EB8F;
+  box-shadow: 0 4rpx 20rpx rgba(82, 196, 26, 0.1);
+}
+
+.driver-card__header {
+  margin-bottom: 24rpx;
+}
+
+.driver-card__title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #52C41A;
+}
+
+.driver-card__subtitle {
+  display: block;
+  font-size: 22rpx;
+  color: #888888;
+  margin-top: 4rpx;
+}
+
+.driver-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.driver-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  background: #E6F7FF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.driver-detail {
+  flex: 1;
+}
+
+.driver-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.driver-stats {
+  margin-top: 8rpx;
+}
+
+.driver-rating {
+  font-size: 26rpx;
+  color: #FAAD14;
+  font-weight: 600;
+}
+
+.driver-trips {
+  font-size: 24rpx;
+  color: #888888;
+  margin-left: 8rpx;
+}
+
+.driver-arrive {
+  text-align: center;
+  background: #F6FFED;
+  padding: 16rpx 24rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid #B7EB8F;
+}
+
+.driver-arrive__time {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #52C41A;
+  line-height: 1;
+}
+
+.driver-arrive__unit {
+  display: block;
+  font-size: 22rpx;
+  color: #888888;
+  margin-top: 4rpx;
+}
+
+.car-info {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.car-plate {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  background: #FFF7E6;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #FFD591;
+}
+
+.car-detail {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.driver-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.driver-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  transition: all 0.2s ease;
+}
+
+.driver-btn text {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.driver-btn--primary {
+  background: #1890FF;
+}
+
+.driver-btn--primary text {
+  color: #FFFFFF;
+}
+
+.driver-btn--secondary {
+  background: #F5F5F5;
+  border: 2rpx solid #D9D9D9;
+}
+
+.driver-btn--secondary text {
+  color: #333333;
+}
+
+.driver-btn--danger {
+  background: #FFF2F0;
+  border: 2rpx solid #FFCCC7;
+}
+
+.driver-btn--danger text {
+  color: #CF1322;
+}
+
+.driver-btn--info {
+  background: #E6FFFB;
+  border: 2rpx solid #87E8DE;
+}
+
+.driver-btn--info text {
+  color: #08979C;
+}
+
+.driver-actions--secondary {
+  margin-top: 16rpx;
+}
+
+/* 安全提示 */
+.safety-tips {
+  display: flex;
+  align-items: center;
+  background: #FFF7E6;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  border: 1rpx solid #FFD591;
+}
+
+.safety-tips__icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.safety-tips__content {
+  flex: 1;
+}
+
+.safety-tips__title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #D46B08;
+}
+
+.safety-tips__text {
+  display: block;
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}

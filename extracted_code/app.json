@@ -1,0 +1,92 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/health/health",
+    "pages/qa/qa-chat",
+    "pages/tools/tools",
+    "pages/mine/mine",
+    "pages/cate/cate",
+    "pages/detail/detail",
+    "pages/mine/profile/profile",
+    "pages/tools/addmemo/addmemo",
+    "pages/tools/calendar/calendar",
+    "pages/mine/feedback/feedback",
+    "pages/mine/about/about",
+    "pages/guide/guide",
+    "pages/health/medicine/medicine",
+    "pages/health/record/record",
+    "pages/health/add-data/add-data",
+    "pages/health/taxi/taxi",
+    "pages/health/hospital/hospital",
+    "pages/health/payment/payment",
+    "pages/health/express/express",
+    "pages/health/fraud/fraud",
+    "pages/health/fall/fall",
+    "pages/health/detect/detect",
+    "pages/health/remote/remote",
+    "pages/health/reminder/reminder",
+    "pages/health/emergency-contact/emergency-contact",
+    "pages/mine/ai-settings/ai-settings",
+    "pages/consult/consult"
+  ],
+  "subPackages": [
+    {
+      "root": "pagesA",
+      "pages": [
+        "login/login",
+        "login/register",
+        "login/agreement"
+      ]
+    },
+    {
+      "root": "pagesB",
+      "pages": [
+        "cate/use/use1",
+        "cate/use/use2"
+      ]
+    }
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#15559E",
+    "borderStyle": "black",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/health/health",
+        "text": "健康"
+      },
+      {
+        "pagePath": "pages/qa/qa-chat",
+        "text": "问答"
+      },
+      {
+        "pagePath": "pages/tools/tools",
+        "text": "备忘录"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "银龄智伴",
+    "navigationBarBackgroundColor": "#3792ED",
+    "backgroundColor": "#FFFFFF"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "获取您的位置以提供准确的天气预报"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "usingComponents": {}
+}

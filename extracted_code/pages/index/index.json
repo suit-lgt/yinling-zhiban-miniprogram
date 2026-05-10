@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "银龄智伴",
+  "navigationBarBackgroundColor": "#3792ED",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "quick-icon": "/components/quick-icon/quick-icon"
+  }
+}

@@ -1,0 +1,39 @@
+<view class="page">
+  <!-- 状态Tab -->
+  <view class="status-tabs">
+    <view wx:for="{{statusTabs}}" wx:key="id" class="status-tab {{currentStatus === item.id ? 'status-tab--active' : ''}}" bindtap="switchStatus" data-id="{{item.id}}">
+      <text class="status-tab__name">{{item.name}}</text>
+      <text class="status-tab__count">{{getStatusCount(item.id)}}</text>
+    </view>
+  </view>
+
+  <!-- 备忘录列表 -->
+  <view class="memo-list" wx:if="{{filteredMemos.length > 0}}">
+    <view wx:for="{{filteredMemos}}" wx:key="_id" class="memo-item {{item.completed ? 'memo-item--completed' : ''}}" bindtap="editMemo" data-id="{{item._id}}">
+      <view class="memo-item__check" catchtap="toggleComplete" data-id="{{item._id}}" data-completed="{{item.completed}}">
+        <text class="{{item.completed ? 'memo-item__check--done' : ''}}">{{item.completed ? '✓' : '○'}}</text>
+      </view>
+      <view class="memo-item__content">
+        <view class="memo-item__header">
+          <text class="memo-item__icon">{{getCategoryIcon(item.category)}}</text>
+          <text class="memo-item__title">{{item.title}}</text>
+        </view>
+        <view class="memo-item__footer">
+          <text class="memo-item__category">{{item.category_name}}</text>
+          <text class="memo-item__time" wx:if="{{item.reminder_date || item.reminder_time}}">{{formatDateTime(item)}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <text class="empty__icon">📝</text>
+    <text class="empty__text">{{getEmptyText()}}</text>
+    <text class="empty__hint">点击下方按钮新建事务</text>
+  </view>
+
+  <!-- 新增按钮 -->
+  <view class="add-btn" bindtap="addMemo">
+    <text class="add-btn__icon">+</text>
+  </view>
+</view>

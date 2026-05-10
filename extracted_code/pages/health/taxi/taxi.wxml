@@ -1,0 +1,171 @@
+<view class="page">
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="header__title">🚕 一键打车</text>
+    <text class="header__desc">点击下方按钮，系统自动为您叫车</text>
+  </view>
+
+  <!-- 位置信息卡片 -->
+  <view class="location-card">
+    <!-- 当前位置 -->
+    <view class="location-item" bindtap="getCurrentLocation">
+      <view class="location-item__icon location-item__icon--start">
+        <text>📍</text>
+      </view>
+      <view class="location-item__content">
+        <text class="location-item__label">当前位置</text>
+        <text class="location-item__value">{{currentLocation}}</text>
+      </view>
+      <view class="location-item__action">
+        <text class="location-item__refresh">🔄</text>
+      </view>
+    </view>
+
+    <!-- 分隔线 -->
+    <view class="location-divider">
+      <view class="location-divider__line"></view>
+      <view class="location-divider__arrow">↓</view>
+    </view>
+
+    <!-- 目的地址 -->
+    <view class="location-item">
+      <view class="location-item__icon location-item__icon--end">
+        <text>🎯</text>
+      </view>
+      <view class="location-item__content">
+        <text class="location-item__label">目的地址</text>
+        <input 
+          class="location-item__input" 
+          value="{{destination}}" 
+          placeholder="请输入目的地" 
+          placeholder-class="location-item__placeholder"
+          bindinput="onDestinationInput" 
+        />
+      </view>
+      <view class="location-item__distance" wx:if="{{taxiTypes[0].distance}}">
+        <text class="distance-badge">{{taxiTypes[0].distance}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 车型选择 -->
+  <view class="section-title">
+    <text>选择车型</text>
+  </view>
+  
+  <view class="taxi-types">
+    <view 
+      wx:for="{{taxiTypes}}" 
+      wx:key="id" 
+      class="taxi-type {{selectedType === item.id ? 'taxi-type--selected' : ''}}"
+      style="{{selectedType === item.id ? 'border-color:' + item.color : ''}}"
+      bindtap="selectType" 
+      data-id="{{item.id}}"
+    >
+      <view class="taxi-type__icon" style="background: {{item.color}}20; color: {{item.color}}">
+        <text>{{item.icon}}</text>
+      </view>
+      <view class="taxi-type__info">
+        <text class="taxi-type__name">{{item.name}}</text>
+        <text class="taxi-type__desc">{{item.desc}}</text>
+      </view>
+      <view class="taxi-type__price-wrap">
+        <text class="taxi-type__price" style="color: {{item.color}}">{{item.price}}</text>
+        <text class="taxi-type__distance" wx:if="{{item.distance}}">{{item.distance}}</text>
+      </view>
+      <view class="taxi-type__check" wx:if="{{selectedType === item.id}}">
+        <text>✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 叫车按钮 -->
+  <view class="call-taxi-wrap">
+    <view class="call-taxi {{isCalling ? 'call-taxi--calling' : ''}}" bindtap="callTaxi">
+      <text class="call-taxi__icon">🚕</text>
+      <text class="call-taxi__text">{{isCalling ? callStatus : '一键叫车'}}</text>
+    </view>
+  </view>
+
+  <!-- 常用目的地 -->
+  <view class="recent-section" wx:if="{{recentTaxis.length > 0}}">
+    <view class="section-title">
+      <text>常用目的地</text>
+    </view>
+    
+    <view class="recent-list">
+      <view 
+        wx:for="{{recentTaxis}}" 
+        wx:key="index" 
+        class="recent-item"
+        bindtap="selectRecent"
+        data-index="{{index}}"
+      >
+        <view class="recent-item__icon">{{item.icon}}</view>
+        <view class="recent-item__info">
+          <text class="recent-item__name">{{item.name}}</text>
+          <text class="recent-item__address">{{item.address}}</text>
+        </view>
+        <view class="recent-item__distance">
+          <text>{{item.distance}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 司机信息（叫车成功后显示） -->
+  <view class="driver-card" wx:if="{{driverInfo}}">
+    <view class="driver-card__header">
+      <text class="driver-card__title">🎉 司机已接单</text>
+    </view>
+    
+    <view class="driver-info">
+      <view class="driver-avatar">
+        <text>👨‍✈️</text>
+      </view>
+      <view class="driver-detail">
+        <text class="driver-name">{{driverInfo.name}}</text>
+        <view class="driver-stats">
+          <text class="driver-rating">⭐ {{driverInfo.rating}}分</text>
+          <text class="driver-trips">| {{driverInfo.trips}}单</text>
+        </view>
+      </view>
+      <view class="driver-arrive">
+        <text class="driver-arrive__time">{{driverInfo.arriveTime}}</text>
+        <text class="driver-arrive__unit">分钟</text>
+      </view>
+    </view>
+    
+    <view class="car-info">
+      <view class="car-plate">{{driverInfo.plate}}</view>
+      <text class="car-detail">{{driverInfo.color}} {{driverInfo.car}}</text>
+    </view>
+    
+    <view class="driver-actions">
+      <view class="driver-btn driver-btn--primary" bindtap="showDriverDetail">
+        <text>查看详情</text>
+      </view>
+      <view class="driver-btn driver-btn--secondary" bindtap="contactDriver">
+        <text>📞 联系司机</text>
+      </view>
+    </view>
+    
+    <view class="driver-actions driver-actions--secondary">
+      <view class="driver-btn driver-btn--danger" bindtap="cancelTaxi">
+        <text>❌ 取消订单</text>
+      </view>
+      <view class="driver-btn driver-btn--info" bindtap="shareTrip">
+        <text>📤 分享行程</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 安全提示 -->
+  <view class="safety-tips">
+    <view class="safety-tips__icon">🛡️</view>
+    <view class="safety-tips__content">
+      <text class="safety-tips__title">安全出行提示</text>
+      <text class="safety-tips__text">上车前核对车牌号，分享行程给亲友</text>
+    </view>
+  </view>
+</view>

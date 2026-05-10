@@ -1,0 +1,80 @@
+<view class="page">
+  <!-- 数据类型标签页 -->
+  <view class="tabs">
+    <view class="tab {{activeTab === 'bloodPressure' ? 'tab--active' : ''}}" bindtap="switchTab" data-tab="bloodPressure">
+      血压
+    </view>
+    <view class="tab {{activeTab === 'bloodSugar' ? 'tab--active' : ''}}" bindtap="switchTab" data-tab="bloodSugar">
+      血糖
+    </view>
+    <view class="tab {{activeTab === 'heartRate' ? 'tab--active' : ''}}" bindtap="switchTab" data-tab="heartRate">
+      心率
+    </view>
+  </view>
+
+  <!-- 最新数据卡片 -->
+  <view class="latest-card">
+    <view class="latest-card__header">
+      <text class="latest-card__title">{{tabName}}</text>
+      <text class="latest-card__time">{{latestRecordTime}}</text>
+    </view>
+    <view class="latest-card__value">
+      <text class="latest-card__num">{{currentData.latest || '--'}}</text>
+      <text class="latest-card__unit">{{currentData.unit}}</text>
+    </view>
+    <view class="latest-card__status">
+      <text class="latest-card__status-text latest-card__status-text--{{currentStatus}}">
+        {{currentStatusText}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 趋势图表占位 -->
+  <view class="chart-area">
+    <view class="chart-header">
+      <text class="chart-title">近7天趋势</text>
+    </view>
+    <view class="chart-placeholder">
+      <view class="chart-bars">
+        <view wx:for="{{chartData}}" wx:key="index" class="chart-bar" style="height: {{item.height}}%;">
+          <text class="chart-bar__value">{{item.value}}</text>
+        </view>
+      </view>
+      <view class="chart-labels">
+        <text wx:for="{{chartData}}" wx:key="index" class="chart-label">{{item.day}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="records">
+    <view class="records__header">
+      <text class="records__title">记录列表</text>
+      <text class="records__count">{{records.length}} 条</text>
+    </view>
+    
+    <view class="records__list" wx:if="{{records.length > 0}}">
+      <view wx:for="{{records}}" wx:key="id" class="record-item">
+        <view class="record-item__info">
+          <text class="record-item__value">{{item.value}}</text>
+          <text class="record-item__date">{{item.formattedDate}}</text>
+        </view>
+        <view class="record-item__status record-item__status--{{item.status}}">
+          {{item.statusText}}
+        </view>
+        <view class="record-item__delete" bindtap="deleteRecord" data-id="{{item.id}}">
+          <text>删除</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="empty" wx:else>
+      <text>暂无记录</text>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" bindtap="addRecord">
+    <text class="add-btn__icon">+</text>
+  </view>
+</view>

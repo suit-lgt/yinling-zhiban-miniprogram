@@ -1,0 +1,88 @@
+<view class="page">
+  <view class="user-info" bindtap="goToProfile">
+    <view class="user-avatar">
+      <image class="user-avatar__img" src="{{userInfo.avatar || '/static/default-avatar.png'}}" mode="aspectFill"/>
+    </view>
+    <view class="user-detail" wx:if="{{isLoggedIn}}">
+      <text class="user-detail__name">{{userInfo.name || '用户'}}</text>
+      <text class="user-detail__phone">{{phoneMask}}</text>
+      <text class="user-detail__days">已登录 {{loginDays}} 天</text>
+    </view>
+    <view class="user-detail" wx:else>
+      <text class="user-detail__login">点击登录</text>
+      <text class="user-detail__hint">登录后享受更多服务</text>
+    </view>
+    <text class="user-info__arrow">></text>
+  </view>
+
+  <view class="stats-cards" wx:if="{{isLoggedIn}}">
+    <view class="stats-card" bindtap="goToMemo">
+      <text class="stats-card__num">{{stats.total || 0}}</text>
+      <text class="stats-card__label">备忘录</text>
+    </view>
+    <view class="stats-card">
+      <text class="stats-card__num">{{loginDays || 0}}</text>
+      <text class="stats-card__label">登录天数</text>
+    </view>
+    <view class="stats-card" bindtap="goToEmergencyContact">
+      <text class="stats-card__num">{{emergencyContactsCount}}</text>
+      <text class="stats-card__label">紧急联系人</text>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goToProfile" wx:if="{{isLoggedIn}}">
+      <text class="menu-item__icon">👤</text>
+      <text class="menu-item__text">个人资料</text>
+      <text class="menu-item__arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToEmergencyContact">
+      <text class="menu-item__icon">📱</text>
+      <text class="menu-item__text">紧急联系人</text>
+      <text class="menu-item__arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToMedicine">
+      <text class="menu-item__icon">💊</text>
+      <text class="menu-item__text">用药提醒</text>
+      <text class="menu-item__arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToFeedback">
+      <text class="menu-item__icon">💬</text>
+      <text class="menu-item__text">意见反馈</text>
+      <text class="menu-item__arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToAISettings">
+      <text class="menu-item__icon">🤖</text>
+      <text class="menu-item__text">AI智能助手</text>
+      <text class="menu-item__arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToAbout">
+      <text class="menu-item__icon">ℹ️</text>
+      <text class="menu-item__text">关于银龄智伴</text>
+      <text class="menu-item__arrow">></text>
+    </view>
+  </view>
+
+  <view class="settings">
+    <view class="setting-item">
+      <text class="setting-item__label">震动反馈</text>
+      <switch checked="{{tabVibrate}}" bindchange="toggleTabVibrate"/>
+    </view>
+    <view class="setting-item">
+      <text class="setting-item__label">提示音效</text>
+      <switch checked="{{tabSound}}" bindchange="toggleTabSound"/>
+    </view>
+    <view class="setting-item">
+      <text class="setting-item__label">深色模式</text>
+      <switch checked="{{isDark}}" bindchange="toggleDark"/>
+    </view>
+    <view class="setting-item">
+      <text class="setting-item__label">语音播报</text>
+      <switch checked="{{voiceEnabled}}" bindchange="toggleVoice"/>
+    </view>
+  </view>
+
+  <view class="logout-btn" wx:if="{{isLoggedIn}}" bindtap="handleLogout">
+    <text>退出登录</text>
+  </view>
+</view>

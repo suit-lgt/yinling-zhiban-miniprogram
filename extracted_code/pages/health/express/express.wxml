@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="header">
+    <text class="header__title">快递查询</text>
+  </view>
+
+  <view class="search-area">
+    <view class="input-wrapper">
+      <input class="express-input" value="{{trackingNumber}}" placeholder="请输入快递单号" bindinput="onTrackingInput" />
+    </view>
+    <view class="company-select">
+      <picker value="{{companyIndex}}" range="{{companies}}" bindchange="changeCompany">
+        <view class="picker">
+          <text>{{companies[companyIndex]}}</text>
+          <text class="picker__arrow">></text>
+        </view>
+      </picker>
+    </view>
+    <view class="query-btn" bindtap="queryExpress">
+      <text>查询</text>
+    </view>
+  </view>
+
+  <view class="result" wx:if="{{trackingInfo}}">
+    <view class="result__header">
+      <text class="result__company">{{trackingInfo.company}}</text>
+      <text class="result__number">{{trackingInfo.number}}</text>
+    </view>
+    <view class="result__status">
+      <text class="result__status-text">{{trackingInfo.status}}</text>
+    </view>
+    <view class="timeline">
+      <view wx:for="{{trackingInfo.tracks}}" wx:key="index" class="timeline-item {{index === 0 ? 'timeline-item--first' : ''}}">
+        <view class="timeline-item__dot"></view>
+        <view class="timeline-item__content">
+          <text class="timeline-item__text">{{item.desc}}</text>
+          <text class="timeline-item__time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty__text">请输入快递单号查询物流信息</text>
+  </view>
+</view>
